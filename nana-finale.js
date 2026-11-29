@@ -87,13 +87,35 @@
     }
     return layers.get(id);
   }
+  const figureLayers = [
+    duvet, layer(8315), layer(8316), layer(8317), layer(8328), layer(8318), layer(8319),
+    layer(8320), sleepingEyes, greetingEyes, layer(8322), layer(8323),
+    layer(8326), layer(8327), layer(8324), layer(8325)
+  ];
+  for (const element of figureLayers) element.style.display = 'none';
+  figure.append(...figureLayers);
+  const preloaded = new Map();
+  function preloadFigure() {
+    for (const element of [...layers.values(), duvetAtlas, greetingEyes]) {
+      const src = element.getAttribute('href');
+      if (preloaded.has(src)) continue;
+      const image = new Image();
+      image.src = src;
+      preloaded.set(src, image);
+      image.decode?.().catch(() => {});
+    }
+  }
   function pose(body, talking = false, blink = false) {
     const ids = [body, 8328, 8318, 8319];
     if (body === 8317) ids.push(8320);
-    figure.replaceChildren(
+    const visible = new Set([
       duvet, ...ids.map(layer), ...(body === 8315 ? [sleepingEyes] : body === 8316 ? [greetingEyes] : []),
       layer(8322), layer(8323), layer(blink ? 8327 : 8326), layer(talking ? 8325 : 8324)
-    );
+    ]);
+    for (const element of figureLayers) {
+      const display = visible.has(element) ? '' : 'none';
+      if (element.style.display !== display) element.style.display = display;
+    }
     art.style.display = '';
     button.hidden = false;
     room.classList.add('nana-finale-present');
@@ -198,8 +220,14 @@
     document.body.append(rain);
     const start = performance.now();
     let revealed = false;
+    let lastPaint = -Infinity;
     function draw(now) {
       const elapsed = now - start;
+      if (elapsed < 5650 && now - lastPaint < 30 && (revealed || elapsed < 3000)) {
+        requestAnimationFrame(draw);
+        return;
+      }
+      lastPaint = now;
       const width = rain.clientWidth, height = rain.clientHeight;
       if (rain.width !== width) rain.width = width;
       if (rain.height !== height) rain.height = height;
@@ -231,10 +259,17 @@
     if (pending) return true;
     if (dialog.open) return false;
     pending = badge;
+    preloadFigure();
     art.style.display = 'none';
     button.hidden = true;
     room.classList.remove('nana-finale-present');
-    confetti(() => speak(8316, 'Ah, t’es encore là ? Tant mieux. J’ai quelque chose pour toi.', 'Oh, you’re still here? Good. I have something for you.', 'Continuer', 'Continue', offer));
+    confetti(() => {
+      speak(8316, 'Ah, t’es encore là ? Tant mieux. J’ai quelque chose pour toi.', 'Oh, you’re still here? Good. I have something for you.', 'Continuer', 'Continue', offer);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        figure.animate([{opacity:0}, {opacity:1}], {duration:680,easing:'ease-out'});
+        card.animate([{opacity:0}, {opacity:1}], {duration:440,delay:380,fill:'backwards',easing:'ease-out'});
+      }
+    });
     return true;
   }
   window.NanaFinale = {arrive, restore: () => pose(8315)};
