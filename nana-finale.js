@@ -32,11 +32,35 @@
   room.append(art, button);
   const badgeStyle = document.createElement('style');
   badgeStyle.textContent = `
+    @font-face {
+      font-family: "Nana Finale";
+      src: url("assets/fonts/NanaTraceUI-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    dialog.nana-finale-dialog {
+      position: fixed; inset: 0; margin: 0; padding: 0; border: 0;
+      width: 100%; height: 100%; max-width: none; max-height: none;
+      background: transparent; overflow: hidden;
+      color: #ff173b; font-family: "Nana Finale", sans-serif;
+    }
+    dialog.nana-finale-dialog::backdrop { background: transparent; }
     .nana-finale-dialog .mokona-card {
       position: absolute; left: 38%; top: 18%; margin: 0;
       width: min(37vw, 52dvh, 420px); padding: 0;
+      aspect-ratio: 1423 / 1362; box-sizing: border-box;
+      background: url("assets/mokona/bulle.webp") center / 100% 100% no-repeat;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-size: clamp(15px, 2.2vmin, 24px); line-height: 1.2;
     }
-    .nana-finale-dialog .mokona-copy { display: block; }
+    .nana-finale-dialog .mokona-copy { display: block; width: 70%; margin: 0; }
+    .nana-finale-dialog .mokona-card > button {
+      width: 75%; min-height: 44px; padding: 0;
+      border: 0; background: transparent; color: inherit;
+      font: inherit; text-decoration: underline; cursor: pointer;
+    }
+    .nana-finale-dialog .mokona-card > button:focus-visible {
+      outline: none; text-decoration-thickness: 2px;
+    }
     @media (max-aspect-ratio: 9/10) {
       .nana-finale-dialog .mokona-card {
         left: 50%; top: 45%; transform: translateX(-50%);
@@ -79,12 +103,6 @@
   dialog.className = 'mokona-dialog nana-finale-dialog';
   const card = document.createElement('div');
   card.className = 'mokona-card';
-  if (preview) {
-    const mokonaStyle = document.createElement('link');
-    mokonaStyle.rel = 'stylesheet';
-    mokonaStyle.href = 'mokona.css';
-    document.head.append(mokonaStyle);
-  }
   const line = document.createElement('p');
   const next = document.createElement('button');
   next.type = 'button';
