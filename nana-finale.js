@@ -211,25 +211,18 @@
     rain.setAttribute('aria-hidden', 'true');
     rain.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
     const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
-    const pieces = Array.from({length:5200}, (_, i) => ({
+    const pieces = Array.from({length:13000}, (_, i) => ({
       x: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2, size: 4 + Math.random() * 7,
       drift: (Math.random() - .5) * .32, turn: (Math.random() - .5) * 18,
       duration: 2200 + Math.random() * 2000, delay: Math.random() ** 1.5 * 1250,
-      color: Math.random() < .045 ? '#ffe79a' : colors[i % (colors.length - 1)]
+      color: colors[i % colors.length]
     }));
     document.body.append(rain);
     const start = performance.now();
     let revealed = false;
-    let lastPaint = -Infinity;
     function draw(now) {
       const elapsed = now - start;
-      if (elapsed < 5650 && now - lastPaint < 30 && (revealed || elapsed < 3000)) {
-        requestAnimationFrame(draw);
-        return;
-      }
-      lastPaint = now;
-      const scale = .65;
-      const width = Math.round(rain.clientWidth * scale), height = Math.round(rain.clientHeight * scale);
+      const width = rain.clientWidth, height = rain.clientHeight;
       if (rain.width !== width) rain.width = width;
       if (rain.height !== height) rain.height = height;
       paint.resetTransform();
@@ -240,16 +233,13 @@
         const wave = (1 + Math.sin(piece.x * 13 + .7)) * 210;
         const progress = (elapsed - piece.delay - wave) / piece.duration;
         if (progress < 0 || progress > 1) continue;
-        const x = (piece.x + piece.drift * progress + .025 * Math.sin(piece.phase + progress * 8)) * width;
-        const y = (1.43 * progress - .37 + piece.depth * 1.24 * (1 - progress)) * height;
-        if (x < -12 || x > width + 12 || y < -12 || y > height + 12) continue;
-        const flip = Math.sin(piece.phase + progress * piece.turn);
-        const size = piece.size * scale;
-        paint.fillStyle = piece.color;
+        const angle = piece.turn * progress;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        paint.setTransform(cos, sin, -sin, cos, (piece.x + piece.drift * progress + .025 * Math.sin(piece.phase + progress * 8)) * width, (1.43 * progress - .37 + piece.depth * 1.24 * (1 - progress)) * height);
         paint.globalAlpha = Math.min(1, progress / .19, (1 - progress) / .22);
-        paint.fillRect(x, y, size * (.22 + .78 * Math.abs(flip)), size * (1.25 - .4 * flip));
+        paint.fillStyle = piece.color;
+        paint.fillRect(0, 0, piece.size, piece.size * 1.45);
       }
-      paint.globalAlpha = 1;
       if (!revealed && elapsed >= 3000) {
         revealed = true;
         reveal();
