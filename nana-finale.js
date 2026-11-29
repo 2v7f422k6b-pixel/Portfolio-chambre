@@ -95,7 +95,7 @@
     rain.setAttribute('aria-hidden', 'true');
     rain.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
     const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
-    const pieces = Array.from({length:2600}, (_, i) => ({
+    const pieces = Array.from({length:13000}, (_, i) => ({
       x: Math.random(), size: 4 + Math.random() * 7,
       drift: (Math.random() - .5) * .32, turn: (Math.random() - .5) * 18,
       duration: 1750 + Math.random() * 1250, delay: Math.random() ** 2 * 950,
