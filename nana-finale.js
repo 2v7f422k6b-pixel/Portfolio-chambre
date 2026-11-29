@@ -28,7 +28,18 @@
   button.style.cssText = 'position:absolute;left:24%;top:41%;width:8%;height:12%;z-index:17;opacity:0';
   button.hidden = true;
   const figure = document.createElementNS(ns, 'g');
-  art.append(figure);
+  const defs = document.createElementNS(ns, 'defs');
+  defs.innerHTML = `
+    <filter id="nana-finale-face-ink" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        0 -2.8 0 0 1.92"/>
+      <feComposite in2="SourceGraphic" operator="in" result="inkMask"/>
+      <feComposite in="SourceGraphic" in2="inkMask" operator="in"/>
+    </filter>`;
+  art.append(defs, figure);
   room.append(art, button);
   const badgeStyle = document.createElement('style');
   badgeStyle.textContent = `
@@ -83,6 +94,7 @@
       img.setAttribute('width', '3072');
       img.setAttribute('height', '1732');
       img.setAttribute('href', 'assets/room-redraw/IMG_' + id + '.png');
+      if ([8324, 8325, 8326, 8327].includes(id)) img.setAttribute('filter', 'url(#nana-finale-face-ink)');
       layers.set(id, img);
     }
     return layers.get(id);
