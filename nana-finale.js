@@ -30,7 +30,7 @@
   const figure = document.createElementNS(ns, 'g');
   const defs = document.createElementNS(ns, 'defs');
   defs.innerHTML = `
-    <filter id="nana-finale-face-ink" color-interpolation-filters="sRGB">
+    <filter id="nana-finale-face-ink" filterUnits="userSpaceOnUse" x="800" y="785" width="135" height="115" color-interpolation-filters="sRGB">
       <feColorMatrix in="SourceGraphic" type="matrix" values="
         0 0 0 0 0
         0 0 0 0 0
