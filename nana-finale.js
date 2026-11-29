@@ -425,8 +425,22 @@
     const restoreNana = () => {
       if (!pending && !dialog.open && nanaUnlocked()) pose(8315);
     };
+    const restoreSavedCompletion = () => {
+      const progress = window.NanaProgress;
+      if (!pending && !dialog.open && !nanaUnlocked() && progress && !progress.suppressed() &&
+          (progress.fullRoom() || progress.earnedBadgeIds().includes('spare-key') || progress.snapshot().room.celebrated)) {
+        rememberAppearance();
+        pose(8315);
+      }
+      restoreNana();
+    };
     restoreNana();
-    window.addEventListener('pageshow', restoreNana);
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', restoreSavedCompletion, {once:true});
+    } else {
+      restoreSavedCompletion();
+    }
+    window.addEventListener('pageshow', restoreSavedCompletion);
     window.addEventListener('storage', event => {
       if (event.key === unlockKey || event.key === 'nana-mokona-badges-v1') restoreNana();
     });
