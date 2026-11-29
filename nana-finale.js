@@ -27,7 +27,26 @@
   button.textContent = 'Nana';
   button.style.cssText = 'position:absolute;left:24%;top:41%;width:8%;height:12%;z-index:17;opacity:0';
   button.hidden = true;
+  const figure = document.createElementNS(ns, 'g');
+  art.append(figure);
   room.append(art, button);
+  const badgeStyle = document.createElement('style');
+  badgeStyle.textContent = `
+    #nana-finale .nana-gloss-badge { animation: nana-final-badge-hover 2.6s ease-in-out infinite; }
+    #nana-finale .badge-sweep { animation: nana-final-badge-shine 3s ease-in-out infinite; }
+    @keyframes nana-final-badge-hover {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes nana-final-badge-shine {
+      0% { transform: translateX(0); }
+      42%, 100% { transform: translateX(175px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #nana-finale .nana-gloss-badge, #nana-finale .badge-sweep { animation: none; }
+    }
+  `;
+  document.head.append(badgeStyle);
   const layers = new Map();
   function layer(id) {
     if (!layers.has(id)) {
@@ -42,10 +61,9 @@
   function pose(body, talking = false, blink = false) {
     const ids = [body, 8328, 8318, 8319];
     if (body === 8317) ids.push(8320);
-    art.replaceChildren(
+    figure.replaceChildren(
       duvet, ...ids.map(layer), ...(body === 8315 ? [sleepingEyes] : body === 8316 ? [greetingEyes] : []),
-      layer(8322), layer(8323), layer(blink ? 8327 : 8326), layer(talking ? 8325 : 8324),
-      ...(pin ? [pin] : [])
+      layer(8322), layer(8323), layer(blink ? 8327 : 8326), layer(talking ? 8325 : 8324)
     );
     art.style.display = '';
     button.hidden = false;
@@ -86,14 +104,14 @@
     const badge = pending;
     if (window.NanaBadgeArt) {
       pin = window.NanaBadgeArt(badge);
-      pin.setAttribute('x', '1040');
-      pin.setAttribute('y', '975');
+      pin.setAttribute('x', '978');
+      pin.setAttribute('y', '1021');
       pin.setAttribute('width', '92');
       pin.setAttribute('height', '92');
       art.append(pin);
     }
   }
-  dialog.addEventListener('close', () => {clearInterval(timer); pending = null; pin = null; pose(8315);});
+  dialog.addEventListener('close', () => {clearInterval(timer); pending = null; pin?.remove(); pin = null; pose(8315);});
   button.onclick = () => speak(8316, 'Coucou ! Viens t’asseoir. Niki vient juste de se rendormir.', 'Hi! Come sit down. Niki just fell asleep again.', 'Fermer', 'Close', finish);
   function confetti(reveal) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
