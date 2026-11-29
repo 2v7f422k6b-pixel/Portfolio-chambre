@@ -32,6 +32,17 @@
   room.append(art, button);
   const badgeStyle = document.createElement('style');
   badgeStyle.textContent = `
+    .nana-finale-dialog .mokona-card {
+      position: absolute; left: 38%; top: 18%; margin: 0;
+      width: min(37vw, 52dvh, 420px); padding: 0;
+    }
+    .nana-finale-dialog .mokona-copy { display: block; }
+    @media (max-aspect-ratio: 9/10) {
+      .nana-finale-dialog .mokona-card {
+        left: 50%; top: 45%; transform: translateX(-50%);
+        width: min(78vw, 45dvh, 420px);
+      }
+    }
     #nana-finale .badge-sweep { animation: nana-final-badge-shine 3s ease-in-out infinite; }
     @keyframes nana-final-badge-shine {
       0% { transform: translateX(0); }
@@ -65,11 +76,21 @@
     room.classList.add('nana-finale-present');
   }
   const dialog = document.createElement('dialog');
-  dialog.style.cssText = 'max-width:min(27rem,85vw);margin:auto auto 1.5rem;border:2px solid #d51d37;border-radius:1rem;background:#fff5ed;color:#9b1731;padding:1rem;font:inherit';
+  dialog.className = 'mokona-dialog nana-finale-dialog';
+  const card = document.createElement('div');
+  card.className = 'mokona-card';
+  if (preview) {
+    const mokonaStyle = document.createElement('link');
+    mokonaStyle.rel = 'stylesheet';
+    mokonaStyle.href = 'mokona.css';
+    document.head.append(mokonaStyle);
+  }
   const line = document.createElement('p');
   const next = document.createElement('button');
   next.type = 'button';
-  dialog.append(line, next);
+  line.className = 'mokona-copy';
+  card.append(line, next);
+  dialog.append(card);
   document.body.append(dialog);
   let pending, timer, pin;
   function speak(body, fr, en, actionFr, actionEn, onNext) {
