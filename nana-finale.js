@@ -63,6 +63,17 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; font-size: clamp(13px, 2.1vmin, 21px); line-height: 1.15; padding: 0;
     }
+    #nana-finale .nana-niki-breath {
+      transform-origin: 915px 1250px;
+      animation: nana-niki-breath 3.5s ease-in-out infinite;
+    }
+    @keyframes nana-niki-breath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012, 1.038); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #nana-finale .nana-niki-breath { animation: none; }
+    }
     .nana-finale-dialog .nana-finale-copy {
       position: absolute; left: 43.5%; top: 50%;
       transform: translate(-50%, -50%);
@@ -95,6 +106,7 @@
       img.setAttribute('height', '1732');
       img.setAttribute('href', 'assets/room-redraw/IMG_' + id + '.png');
       if ([8324, 8325, 8326, 8327].includes(id)) img.setAttribute('filter', 'url(#nana-finale-face-ink)');
+      if (id === 8318) img.classList.add('nana-niki-breath');
       layers.set(id, img);
     }
     return layers.get(id);
