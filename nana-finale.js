@@ -211,11 +211,11 @@
     rain.setAttribute('aria-hidden', 'true');
     rain.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
     const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
-    const pieces = Array.from({length:13000}, (_, i) => ({
+    const pieces = Array.from({length:5200}, (_, i) => ({
       x: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2, size: 4 + Math.random() * 7,
       drift: (Math.random() - .5) * .32, turn: (Math.random() - .5) * 18,
       duration: 2200 + Math.random() * 2000, delay: Math.random() ** 1.5 * 1250,
-      color: i % colors.length
+      color: Math.random() < .045 ? '#ffe79a' : colors[i % (colors.length - 1)]
     }));
     document.body.append(rain);
     const start = performance.now();
@@ -228,38 +228,26 @@
         return;
       }
       lastPaint = now;
-      const width = rain.clientWidth, height = rain.clientHeight;
+      const scale = .65;
+      const width = Math.round(rain.clientWidth * scale), height = Math.round(rain.clientHeight * scale);
       if (rain.width !== width) rain.width = width;
       if (rain.height !== height) rain.height = height;
       paint.resetTransform();
       paint.clearRect(0, 0, width, height);
       const fade = Math.min(1, Math.max(0, (elapsed - 3000) / 2650));
       rain.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
-      const batches = Array.from({length: colors.length * 6}, () => new Path2D());
       for (const piece of pieces) {
         const wave = (1 + Math.sin(piece.x * 13 + .7)) * 210;
         const progress = (elapsed - piece.delay - wave) / piece.duration;
         if (progress < 0 || progress > 1) continue;
-        const angle = piece.turn * progress;
-        const cos = Math.cos(angle), sin = Math.sin(angle);
         const x = (piece.x + piece.drift * progress + .025 * Math.sin(piece.phase + progress * 8)) * width;
         const y = (1.43 * progress - .37 + piece.depth * 1.24 * (1 - progress)) * height;
-        if (x < -20 || x > width + 20 || y < -20 || y > height + 20) continue;
-        const opacity = Math.round(6 * Math.min(1, progress / .19, (1 - progress) / .22));
-        if (!opacity) continue;
-        const shape = batches[piece.color * 6 + opacity - 1];
-        const dx = cos * piece.size, dy = sin * piece.size;
-        const hx = -dy * 1.45, hy = dx * 1.45;
-        shape.moveTo(x, y);
-        shape.lineTo(x + dx, y + dy);
-        shape.lineTo(x + dx + hx, y + dy + hy);
-        shape.lineTo(x + hx, y + hy);
-        shape.closePath();
-      }
-      for (let i = 0; i < batches.length; i++) {
-        paint.fillStyle = colors[Math.floor(i / 6)];
-        paint.globalAlpha = (i % 6 + 1) / 6;
-        paint.fill(batches[i]);
+        if (x < -12 || x > width + 12 || y < -12 || y > height + 12) continue;
+        const flip = Math.sin(piece.phase + progress * piece.turn);
+        const size = piece.size * scale;
+        paint.fillStyle = piece.color;
+        paint.globalAlpha = Math.min(1, progress / .19, (1 - progress) / .22);
+        paint.fillRect(x, y, size * (.22 + .78 * Math.abs(flip)), size * (1.25 - .4 * flip));
       }
       paint.globalAlpha = 1;
       if (!revealed && elapsed >= 3000) {
