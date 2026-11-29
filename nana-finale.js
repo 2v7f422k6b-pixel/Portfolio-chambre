@@ -47,14 +47,14 @@
     .nana-finale-dialog .mokona-card {
       position: absolute; left: 38%; top: 18%; margin: 0;
       width: min(37vw, 52dvh, 420px); padding: 0;
-      aspect-ratio: 1423 / 1362; box-sizing: border-box;
-      background: url("assets/mokona/bulle.webp") center / 100% 100% no-repeat;
+      aspect-ratio: 602 / 302; box-sizing: border-box;
+      background: url("assets/mokona/8215.webp") center / 100% 100% no-repeat;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; font-size: clamp(15px, 2.2vmin, 24px); line-height: 1.2;
+      text-align: center; font-size: clamp(13px, 2.1vmin, 21px); line-height: 1.15; padding: 0 3% 0 5%;
     }
     .nana-finale-dialog .mokona-copy { display: block; width: 70%; margin: 0; }
     .nana-finale-dialog .mokona-card > button {
-      width: 75%; min-height: 44px; padding: 0;
+      width: 75%; min-height: 34px; padding: 0;
       border: 0; background: transparent; color: inherit;
       font: inherit; text-decoration: underline; cursor: pointer;
     }
