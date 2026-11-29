@@ -86,26 +86,48 @@
       reveal();
       return;
     }
-    const rain = document.createElement('div');
-    rain.setAttribute('aria-hidden', 'true');
-    rain.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483647';
-    const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
-    const falls = [];
-    for (let i = 0; i < 260; i++) {
-      const piece = document.createElement('span');
-      const size = 4 + Math.random() * 7;
-      const drift = (Math.random() - .5) * 32;
-      const turn = (Math.random() - .5) * 1000;
-      piece.style.cssText = `position:absolute;top:-6vh;left:${Math.random() * 100}%;width:${size}px;height:${size * 1.45}px;background:${colors[i % colors.length]};border-radius:${i % 3 ? 1 : 50}%`;
-      rain.append(piece);
-      falls.push(piece.animate([
-        { transform: 'translate(0,0) rotate(0deg)' },
-        { transform: `translate(${drift}vw,112vh) rotate(${turn}deg)` }
-      ], { duration: 1750 + Math.random() * 1250, delay: Math.random() ** 2 * 950, easing: 'linear', fill: 'none' }).finished);
+    const rain = document.createElement('canvas');
+    const paint = rain.getContext('2d');
+    if (!paint) {
+      reveal();
+      return;
     }
+    rain.setAttribute('aria-hidden', 'true');
+    rain.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
+    const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
+    const pieces = Array.from({length:2600}, (_, i) => ({
+      x: Math.random(), size: 4 + Math.random() * 7,
+      drift: (Math.random() - .5) * .32, turn: (Math.random() - .5) * 18,
+      duration: 1750 + Math.random() * 1250, delay: Math.random() ** 2 * 950,
+      color: colors[i % colors.length]
+    }));
     document.body.append(rain);
-    window.setTimeout(reveal, 2750);
-    Promise.allSettled(falls).then(() => rain.remove());
+    const start = performance.now();
+    let revealed = false;
+    function draw(now) {
+      const elapsed = now - start;
+      const width = rain.clientWidth, height = rain.clientHeight;
+      if (rain.width !== width) rain.width = width;
+      if (rain.height !== height) rain.height = height;
+      paint.resetTransform();
+      paint.clearRect(0, 0, width, height);
+      for (const piece of pieces) {
+        const progress = (elapsed - piece.delay) / piece.duration;
+        if (progress < 0 || progress > 1) continue;
+        const angle = piece.turn * progress;
+        const cos = Math.cos(angle), sin = Math.sin(angle);
+        paint.setTransform(cos, sin, -sin, cos, (piece.x + piece.drift * progress) * width, (1.12 * progress - .06) * height);
+        paint.fillStyle = piece.color;
+        paint.fillRect(0, 0, piece.size, piece.size * 1.45);
+      }
+      if (!revealed && elapsed >= 2750) {
+        revealed = true;
+        reveal();
+      }
+      if (elapsed < 3950) requestAnimationFrame(draw);
+      else rain.remove();
+    }
+    requestAnimationFrame(draw);
   }
   function arrive(badge) {
     if (pending) return true;
