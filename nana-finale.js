@@ -81,10 +81,40 @@
   }
   dialog.addEventListener('close', () => {clearInterval(timer); pending = null; pin = null; pose(8315);});
   button.onclick = () => speak(8316, 'Coucou ! Viens t’asseoir. Niki vient juste de se rendormir.', 'Hi! Come sit down. Niki just fell asleep again.', 'Fermer', 'Close', finish);
+  function confetti(reveal) {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      reveal();
+      return;
+    }
+    const rain = document.createElement('div');
+    rain.setAttribute('aria-hidden', 'true');
+    rain.style.cssText = 'position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2147483647';
+    const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
+    const falls = [];
+    for (let i = 0; i < 260; i++) {
+      const piece = document.createElement('span');
+      const size = 4 + Math.random() * 7;
+      const drift = (Math.random() - .5) * 32;
+      const turn = (Math.random() - .5) * 1000;
+      piece.style.cssText = `position:absolute;top:-6vh;left:${Math.random() * 100}%;width:${size}px;height:${size * 1.45}px;background:${colors[i % colors.length]};border-radius:${i % 3 ? 1 : 50}%`;
+      rain.append(piece);
+      falls.push(piece.animate([
+        { transform: 'translate(0,0) rotate(0deg)' },
+        { transform: `translate(${drift}vw,112vh) rotate(${turn}deg)` }
+      ], { duration: 1750 + Math.random() * 1250, delay: Math.random() ** 2 * 950, easing: 'linear', fill: 'none' }).finished);
+    }
+    document.body.append(rain);
+    window.setTimeout(reveal, 2750);
+    Promise.allSettled(falls).then(() => rain.remove());
+  }
   function arrive(badge) {
+    if (pending) return true;
     if (dialog.open) return false;
     pending = badge;
-    speak(8316, 'Ah, t’es encore là ? Tant mieux. J’ai quelque chose pour toi.', 'Oh, you’re still here? Good. I have something for you.', 'Continuer', 'Continue', offer);
+    art.style.display = 'none';
+    button.hidden = true;
+    room.classList.remove('nana-finale-present');
+    confetti(() => speak(8316, 'Ah, t’es encore là ? Tant mieux. J’ai quelque chose pour toi.', 'Oh, you’re still here? Good. I have something for you.', 'Continuer', 'Continue', offer));
     return true;
   }
   window.NanaFinale = {arrive, restore: () => pose(8315)};
