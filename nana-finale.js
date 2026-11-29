@@ -45,14 +45,14 @@
     }
     dialog.nana-finale-dialog::backdrop { background: transparent; }
     .nana-finale-dialog .mokona-card {
-      position: absolute; left: 38%; top: 18%; margin: 0;
-      width: min(37vw, 52dvh, 420px); padding: 0;
+      position: absolute; margin: 0; transform: translateY(-84%);
+      padding: 0;
       aspect-ratio: 602 / 302; box-sizing: border-box;
       background: url("assets/mokona/8215.webp") center / 100% 100% no-repeat;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; font-size: clamp(13px, 2.1vmin, 21px); line-height: 1.15; padding: 0 3% 0 5%;
+      text-align: center; font-size: clamp(13px, 2.1vmin, 21px); line-height: 1.15; padding: 0;
     }
-    .nana-finale-dialog .mokona-copy { display: block; width: 70%; margin: 0; }
+    .nana-finale-dialog .mokona-copy { display: block; width: 76%; margin: 0 auto; text-align: center; }
     .nana-finale-dialog .mokona-card > button {
       width: 75%; min-height: 34px; padding: 0;
       border: 0; background: transparent; color: inherit;
@@ -60,12 +60,6 @@
     }
     .nana-finale-dialog .mokona-card > button:focus-visible {
       outline: none; text-decoration-thickness: 2px;
-    }
-    @media (max-aspect-ratio: 9/10) {
-      .nana-finale-dialog .mokona-card {
-        left: 50%; top: 45%; transform: translateX(-50%);
-        width: min(78vw, 45dvh, 420px);
-      }
     }
     #nana-finale .badge-sweep { animation: nana-final-badge-shine 3s ease-in-out infinite; }
     @keyframes nana-final-badge-shine {
@@ -111,6 +105,18 @@
   dialog.append(card);
   document.body.append(dialog);
   let pending, timer, pin;
+  function positionBubble() {
+    if (!dialog.open) return;
+    const bounds = room.getBoundingClientRect();
+    const width = Math.min(Math.max(bounds.width * .23, 236), 370, innerWidth - 20);
+    const left = Math.max(10, Math.min(bounds.left + bounds.width * .315, innerWidth - width - 10));
+    const top = Math.max(width * .423 + 10, Math.min(bounds.top + bounds.height * .455, innerHeight - width * .081 - 10));
+    card.style.width = width + 'px';
+    card.style.left = left + 'px';
+    card.style.top = top + 'px';
+  }
+  window.addEventListener('resize', positionBubble);
+  window.addEventListener('scroll', positionBubble, {capture:true, passive:true});
   function speak(body, fr, en, actionFr, actionEn, onNext) {
     const english = document.documentElement.lang === 'en';
     line.textContent = english ? en : fr;
@@ -124,6 +130,7 @@
       pose(body, frame < 17 && frame % 2 === 0, frame % 19 === 9);
     }, 130);
     if (!dialog.open) dialog.showModal();
+    positionBubble();
   }
   function finish() {
     if (pending) {
