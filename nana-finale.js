@@ -159,6 +159,17 @@
   dialog.append(card);
   document.body.append(dialog);
   let pending, timer, pin;
+  const unlockKey = 'nana-finale-unlocked-v1';
+  function nanaUnlocked() {
+    try {
+      return localStorage.getItem(unlockKey) === '1' ||
+        JSON.parse(localStorage.getItem('nana-mokona-badges-v1'))?.includes('spare-key');
+    } catch { return false; }
+  }
+  function rememberAppearance() {
+    if (preview) return;
+    try { localStorage.setItem(unlockKey, '1'); } catch {}
+  }
   function positionBubble() {
     if (!dialog.open) return;
     const bounds = room.getBoundingClientRect();
@@ -382,6 +393,10 @@
     if (dialog.open) return false;
     pending = badge;
     preloadFigure();
+    if (!preview && nanaUnlocked()) {
+      offer();
+      return true;
+    }
     figure.style.opacity = '0';
     figure.style.willChange = 'opacity';
     card.style.opacity = '0';
@@ -393,6 +408,7 @@
     button.hidden = true;
     confetti(() => {
       if (!dialog.open || pending !== badge) return;
+      rememberAppearance();
       figure.style.opacity = '';
       card.style.opacity = '';
       dialog.style.pointerEvents = '';
@@ -405,11 +421,16 @@
     return true;
   }
   window.NanaFinale = {arrive, restore: () => pose(8315)};
-  if (!preview) document.addEventListener('DOMContentLoaded', () => {
-    try {
-      if (JSON.parse(localStorage.getItem('nana-mokona-badges-v1'))?.includes('spare-key')) pose(8315);
-    } catch {}
-  });
+  if (!preview) {
+    const restoreNana = () => {
+      if (!pending && !dialog.open && nanaUnlocked()) pose(8315);
+    };
+    restoreNana();
+    window.addEventListener('pageshow', restoreNana);
+    window.addEventListener('storage', event => {
+      if (event.key === unlockKey || event.key === 'nana-mokona-badges-v1') restoreNana();
+    });
+  }
   if (preview) {
     pose(8315);
     document.getElementById('replay-finale').onclick = () => arrive({id:'spare-key',image:{src:'assets/room-redraw/IMG_8239.png',box:[1283,344,545,559],width:3072,height:1732}});
