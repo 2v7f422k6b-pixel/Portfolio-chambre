@@ -32,18 +32,13 @@
   room.append(art, button);
   const badgeStyle = document.createElement('style');
   badgeStyle.textContent = `
-    #nana-finale .nana-gloss-badge { animation: nana-final-badge-hover 2.6s ease-in-out infinite; }
     #nana-finale .badge-sweep { animation: nana-final-badge-shine 3s ease-in-out infinite; }
-    @keyframes nana-final-badge-hover {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
-    }
     @keyframes nana-final-badge-shine {
       0% { transform: translateX(0); }
       42%, 100% { transform: translateX(175px); }
     }
     @media (prefers-reduced-motion: reduce) {
-      #nana-finale .nana-gloss-badge, #nana-finale .badge-sweep { animation: none; }
+      #nana-finale .badge-sweep { animation: none; }
     }
   `;
   document.head.append(badgeStyle);
@@ -103,12 +98,25 @@
     speak(8317, 'Tiens, le double des clés. Tu peux repasser quand tu veux ♡', 'Here, a spare key. Come back any time ♡', 'Prendre le badge', 'Take the badge', finish);
     const badge = pending;
     if (window.NanaBadgeArt) {
-      pin = window.NanaBadgeArt(badge);
-      pin.setAttribute('x', '978');
-      pin.setAttribute('y', '1021');
-      pin.setAttribute('width', '92');
-      pin.setAttribute('height', '92');
-      art.append(pin);
+      pin = document.createElementNS(ns, 'g');
+      const badgeArt = window.NanaBadgeArt(badge);
+      badgeArt.setAttribute('x', '978');
+      badgeArt.setAttribute('y', '1021');
+      badgeArt.setAttribute('width', '92');
+      badgeArt.setAttribute('height', '92');
+      pin.append(badgeArt);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const bob = document.createElementNS(ns, 'animateTransform');
+        const motion = {attributeName:'transform', type:'translate', values:'0 0;0 -24;0 0',
+          dur:'2.4s', repeatCount:'indefinite', calcMode:'spline', keyTimes:'0;0.5;1',
+          keySplines:'0.42 0 0.58 1;0.42 0 0.58 1', begin:'indefinite'};
+        for (const [key, value] of Object.entries(motion)) bob.setAttribute(key, value);
+        pin.append(bob);
+        art.append(pin);
+        bob.beginElement();
+      } else {
+        art.append(pin);
+      }
     }
   }
   dialog.addEventListener('close', () => {clearInterval(timer); pending = null; pin?.remove(); pin = null; pose(8315);});
