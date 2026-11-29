@@ -215,7 +215,7 @@
       x: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2, size: 4 + Math.random() * 7,
       drift: (Math.random() - .5) * .32, turn: (Math.random() - .5) * 18,
       duration: 2200 + Math.random() * 2000, delay: Math.random() ** 1.5 * 1250,
-      color: colors[i % colors.length]
+      color: i % colors.length
     }));
     document.body.append(rain);
     const start = performance.now();
@@ -235,17 +235,33 @@
       paint.clearRect(0, 0, width, height);
       const fade = Math.min(1, Math.max(0, (elapsed - 3000) / 2650));
       rain.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
+      const batches = Array.from({length: colors.length * 6}, () => new Path2D());
       for (const piece of pieces) {
         const wave = (1 + Math.sin(piece.x * 13 + .7)) * 210;
         const progress = (elapsed - piece.delay - wave) / piece.duration;
         if (progress < 0 || progress > 1) continue;
         const angle = piece.turn * progress;
         const cos = Math.cos(angle), sin = Math.sin(angle);
-        paint.setTransform(cos, sin, -sin, cos, (piece.x + piece.drift * progress + .025 * Math.sin(piece.phase + progress * 8)) * width, (1.43 * progress - .37 + piece.depth * 1.24 * (1 - progress)) * height);
-        paint.globalAlpha = Math.min(1, progress / .19, (1 - progress) / .22);
-        paint.fillStyle = piece.color;
-        paint.fillRect(0, 0, piece.size, piece.size * 1.45);
+        const x = (piece.x + piece.drift * progress + .025 * Math.sin(piece.phase + progress * 8)) * width;
+        const y = (1.43 * progress - .37 + piece.depth * 1.24 * (1 - progress)) * height;
+        if (x < -20 || x > width + 20 || y < -20 || y > height + 20) continue;
+        const opacity = Math.round(6 * Math.min(1, progress / .19, (1 - progress) / .22));
+        if (!opacity) continue;
+        const shape = batches[piece.color * 6 + opacity - 1];
+        const dx = cos * piece.size, dy = sin * piece.size;
+        const hx = -dy * 1.45, hy = dx * 1.45;
+        shape.moveTo(x, y);
+        shape.lineTo(x + dx, y + dy);
+        shape.lineTo(x + dx + hx, y + dy + hy);
+        shape.lineTo(x + hx, y + hy);
+        shape.closePath();
       }
+      for (let i = 0; i < batches.length; i++) {
+        paint.fillStyle = colors[Math.floor(i / 6)];
+        paint.globalAlpha = (i % 6 + 1) / 6;
+        paint.fill(batches[i]);
+      }
+      paint.globalAlpha = 1;
       if (!revealed && elapsed >= 3000) {
         revealed = true;
         reveal();
