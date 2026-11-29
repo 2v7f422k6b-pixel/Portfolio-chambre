@@ -280,6 +280,7 @@
   sleep();
   async function presentGift(badge) {
     if(gift || landing || dialog.open)return;
+    if (badge.id === 'spare-key' && window.NanaFinale?.arrive(badge)) { sleep(); return; }
     glimmer.style.opacity='0';
     gift=badge;
     landing=true;
