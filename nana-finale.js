@@ -111,12 +111,15 @@
       if (rain.height !== height) rain.height = height;
       paint.resetTransform();
       paint.clearRect(0, 0, width, height);
+      const fade = Math.min(1, Math.max(0, (elapsed - 3000) / 2650));
+      rain.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
       for (const piece of pieces) {
         const progress = (elapsed - piece.delay) / piece.duration;
         if (progress < 0 || progress > 1) continue;
         const angle = piece.turn * progress;
         const cos = Math.cos(angle), sin = Math.sin(angle);
         paint.setTransform(cos, sin, -sin, cos, (piece.x + piece.drift * progress) * width, (1.12 * progress - .06) * height);
+        paint.globalAlpha = Math.min(1, (1 - progress) / .18);
         paint.fillStyle = piece.color;
         paint.fillRect(0, 0, piece.size, piece.size * 1.45);
       }
