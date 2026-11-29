@@ -206,8 +206,8 @@
       attribute vec3 color;
       uniform vec2 viewport;
       uniform float elapsed;
-      varying vec3 tint;
-      varying vec4 shape;
+      varying mediump vec3 tint;
+      varying mediump vec4 shape;
       void main() {
         float progress = (elapsed - fall.w - (1.0 + sin(seed.x * 13.0 + .7)) * 210.0) / fall.z;
         tint = color;
@@ -232,8 +232,8 @@
     `;
     const fragment = `
       precision mediump float;
-      varying vec3 tint;
-      varying vec4 shape;
+      varying mediump vec3 tint;
+      varying mediump vec4 shape;
       void main() {
         vec2 point = (gl_PointCoord - .5) * shape.z;
         vec2 local = vec2(dot(point, shape.xy), dot(point, vec2(-shape.y, shape.x)));
