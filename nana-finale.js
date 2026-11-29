@@ -98,7 +98,7 @@
     const pieces = Array.from({length:13000}, (_, i) => ({
       x: Math.random(), size: 4 + Math.random() * 7,
       drift: (Math.random() - .5) * .32, turn: (Math.random() - .5) * 18,
-      duration: 1750 + Math.random() * 1250, delay: Math.random() ** 2 * 950,
+      duration: 2900 + Math.random() * 1700, delay: Math.random() ** 2 * 1050,
       color: colors[i % colors.length]
     }));
     document.body.append(rain);
@@ -120,11 +120,11 @@
         paint.fillStyle = piece.color;
         paint.fillRect(0, 0, piece.size, piece.size * 1.45);
       }
-      if (!revealed && elapsed >= 2750) {
+      if (!revealed && elapsed >= 3000) {
         revealed = true;
         reveal();
       }
-      if (elapsed < 3950) requestAnimationFrame(draw);
+      if (elapsed < 5650) requestAnimationFrame(draw);
       else rain.remove();
     }
     requestAnimationFrame(draw);
