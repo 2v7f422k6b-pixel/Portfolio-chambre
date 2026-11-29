@@ -19,6 +19,9 @@
   const sleepingEyes = document.createElementNS(ns, 'svg');
   for (const [key, value] of Object.entries({x:914,y:1188,width:66,height:24,viewBox:'0 200 66 24',overflow:'hidden'})) sleepingEyes.setAttribute(key, value);
   sleepingEyes.append(duvetAtlas.cloneNode());
+  const greetingEyes = document.createElementNS(ns, 'image');
+  for (const [key, value] of Object.entries({x:913,y:1182,width:71,height:32})) greetingEyes.setAttribute(key, value);
+  greetingEyes.setAttribute('href', 'data:image/png;base64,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');
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Nana';
@@ -38,14 +41,12 @@
   }
   function pose(body, talking = false, blink = false) {
     const ids = [body, 8328, 8318, 8319];
-    if (body === 8316 || body === 8317) ids.push(8320);
+    if (body === 8317) ids.push(8320);
     art.replaceChildren(
-      duvet, ...ids.map(layer), ...(body === 8315 ? [sleepingEyes] : []),
+      duvet, ...ids.map(layer), ...(body === 8315 ? [sleepingEyes] : body === 8316 ? [greetingEyes] : []),
       layer(8322), layer(8323), layer(blink ? 8327 : 8326), layer(talking ? 8325 : 8324),
       ...(pin ? [pin] : [])
     );
-    const catEyes = layers.get(8320);
-    if (catEyes) catEyes.setAttribute('transform', body === 8316 ? 'translate(-1 -4)' : '');
     art.style.display = '';
     button.hidden = false;
     room.classList.add('nana-finale-present');
