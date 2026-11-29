@@ -197,19 +197,103 @@
   }
   dialog.addEventListener('close', () => {clearInterval(timer); pending = null; pin?.remove(); pin = null; pose(8315);});
   button.onclick = () => speak(8316, 'Coucou ! Viens t’asseoir. Niki vient juste de se rendormir.', 'Hi! Come sit down. Niki just fell asleep again.', 'Fermer', 'Close', finish);
+  function gpuConfetti(canvas, pieces) {
+    const gl = canvas.getContext('webgl', {alpha:true, antialias:false});
+    if (!gl) return null;
+    const vertex = `
+      attribute vec4 seed;
+      attribute vec4 fall;
+      attribute vec3 color;
+      uniform vec2 viewport;
+      uniform float elapsed;
+      varying vec3 tint;
+      varying vec4 shape;
+      void main() {
+        float progress = (elapsed - fall.w - (1.0 + sin(seed.x * 13.0 + .7)) * 210.0) / fall.z;
+        tint = color;
+        if (progress <= 0.0 || progress >= 1.0) {
+          gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+          gl_PointSize = 1.0;
+          shape = vec4(0.0);
+          return;
+        }
+        float angle = fall.y * progress;
+        vec2 rotation = vec2(cos(angle), sin(angle));
+        vec2 origin = vec2(
+          seed.x + fall.x * progress + .025 * sin(seed.z + progress * 8.0),
+          1.43 * progress - .37 + seed.y * 1.24 * (1.0 - progress)
+        );
+        vec2 center = vec2(rotation.x - 1.45 * rotation.y, rotation.y + 1.45 * rotation.x) * seed.w * .5;
+        vec2 position = origin + center / viewport;
+        gl_Position = vec4(position.x * 2.0 - 1.0, 1.0 - position.y * 2.0, 0.0, 1.0);
+        gl_PointSize = ceil(seed.w * 1.8 + 2.0);
+        shape = vec4(rotation, gl_PointSize / seed.w, min(1.0, min(progress / .19, (1.0 - progress) / .22)));
+      }
+    `;
+    const fragment = `
+      precision mediump float;
+      varying vec3 tint;
+      varying vec4 shape;
+      void main() {
+        vec2 point = (gl_PointCoord - .5) * shape.z;
+        vec2 local = vec2(dot(point, shape.xy), dot(point, vec2(-shape.y, shape.x)));
+        vec2 edge = vec2(.5, .725) - abs(local);
+        float alpha = smoothstep(-.06, .06, min(edge.x, edge.y)) * shape.w;
+        gl_FragColor = vec4(tint * alpha, alpha);
+      }
+    `;
+    const program = gl.createProgram();
+    if (!program) return null;
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
+      const shader = gl.createShader(type);
+      if (!shader) return null;
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return null;
+      gl.attachShader(program, shader);
+      gl.deleteShader(shader);
+    }
+    gl.linkProgram(program);
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    if (!buffer) return null;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    const data = new Float32Array(pieces.length * 11);
+    pieces.forEach((piece, i) => {
+      const rgb = Number.parseInt(piece.color.slice(1), 16);
+      data.set([piece.x,piece.depth,piece.phase,piece.size,piece.drift,piece.turn,piece.duration,piece.delay,
+        (rgb >> 16) / 255, ((rgb >> 8) & 255) / 255, (rgb & 255) / 255], i * 11);
+    });
+    gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    for (const [name, size, offset] of [['seed',4,0],['fall',4,16],['color',3,32]]) {
+      const location = gl.getAttribLocation(program, name);
+      gl.enableVertexAttribArray(location);
+      gl.vertexAttribPointer(location, size, gl.FLOAT, false, 44, offset);
+    }
+    const viewport = gl.getUniformLocation(program, 'viewport');
+    const elapsed = gl.getUniformLocation(program, 'elapsed');
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    return {
+      draw(time, width, height) {
+        gl.viewport(0, 0, width, height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(viewport, width, height);
+        gl.uniform1f(elapsed, time);
+        gl.drawArrays(gl.POINTS, 0, pieces.length);
+      },
+      dispose() {
+        gl.deleteBuffer(buffer);
+        gl.deleteProgram(program);
+      }
+    };
+  }
   function confetti(reveal) {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
       reveal();
       return;
     }
-    const rain = document.createElement('canvas');
-    const paint = rain.getContext('2d');
-    if (!paint) {
-      reveal();
-      return;
-    }
-    rain.setAttribute('aria-hidden', 'true');
-    rain.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
     const colors = ['#ff5984', '#ffb9d6', '#bc9bf4', '#a3dcff', '#c5e98d', '#ffe79a'];
     const pieces = Array.from({length:13000}, (_, i) => ({
       x: Math.random(), depth: Math.random(), phase: Math.random() * Math.PI * 2, size: 4 + Math.random() * 7,
@@ -217,6 +301,16 @@
       duration: 2200 + Math.random() * 2000, delay: Math.random() ** 1.5 * 1250,
       color: colors[i % colors.length]
     }));
+    let rain = document.createElement('canvas');
+    const gpu = gpuConfetti(rain, pieces);
+    if (!gpu) rain = document.createElement('canvas');
+    const paint = gpu ? null : rain.getContext('2d');
+    if (!gpu && !paint) {
+      reveal();
+      return;
+    }
+    rain.setAttribute('aria-hidden', 'true');
+    rain.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2147483647';
     document.body.append(rain);
     const start = performance.now();
     let revealed = false;
@@ -225,10 +319,23 @@
       const width = rain.clientWidth, height = rain.clientHeight;
       if (rain.width !== width) rain.width = width;
       if (rain.height !== height) rain.height = height;
-      paint.resetTransform();
-      paint.clearRect(0, 0, width, height);
       const fade = Math.min(1, Math.max(0, (elapsed - 3000) / 2650));
       rain.style.opacity = String(1 - fade * fade * (3 - 2 * fade));
+      if (gpu) gpu.draw(elapsed, width, height);
+      else drawConfetti2d(elapsed, width, height);
+      if (!revealed && elapsed >= 3000) {
+        revealed = true;
+        reveal();
+      }
+      if (elapsed < 5650) requestAnimationFrame(draw);
+      else {
+        gpu?.dispose();
+        rain.remove();
+      }
+    }
+    function drawConfetti2d(elapsed, width, height) {
+      paint.resetTransform();
+      paint.clearRect(0, 0, width, height);
       for (const piece of pieces) {
         const wave = (1 + Math.sin(piece.x * 13 + .7)) * 210;
         const progress = (elapsed - piece.delay - wave) / piece.duration;
@@ -240,12 +347,6 @@
         paint.fillStyle = piece.color;
         paint.fillRect(0, 0, piece.size, piece.size * 1.45);
       }
-      if (!revealed && elapsed >= 3000) {
-        revealed = true;
-        reveal();
-      }
-      if (elapsed < 5650) requestAnimationFrame(draw);
-      else rain.remove();
     }
     requestAnimationFrame(draw);
   }
