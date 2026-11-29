@@ -52,13 +52,18 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; font-size: clamp(13px, 2.1vmin, 21px); line-height: 1.15; padding: 0;
     }
-    .nana-finale-dialog .mokona-copy { display: block; width: 76%; margin: 0 auto; text-align: center; }
-    .nana-finale-dialog .mokona-card > button {
+    .nana-finale-dialog .nana-finale-copy {
+      position: absolute; left: 43.5%; top: 50%;
+      transform: translate(-50%, -50%);
+      width: 63%; text-align: center;
+    }
+    .nana-finale-dialog .mokona-copy { display: block; width: 100%; margin: 0; }
+    .nana-finale-dialog .nana-finale-copy > button {
       width: 75%; min-height: 34px; padding: 0;
       border: 0; background: transparent; color: inherit;
       font: inherit; text-decoration: underline; cursor: pointer;
     }
-    .nana-finale-dialog .mokona-card > button:focus-visible {
+    .nana-finale-dialog .nana-finale-copy > button:focus-visible {
       outline: none; text-decoration-thickness: 2px;
     }
     #nana-finale .badge-sweep { animation: nana-final-badge-shine 3s ease-in-out infinite; }
@@ -101,7 +106,10 @@
   const next = document.createElement('button');
   next.type = 'button';
   line.className = 'mokona-copy';
-  card.append(line, next);
+  const copy = document.createElement('div');
+  copy.className = 'nana-finale-copy';
+  copy.append(line, next);
+  card.append(copy);
   dialog.append(card);
   document.body.append(dialog);
   let pending, timer, pin;
