@@ -9,6 +9,13 @@
   art.setAttribute('preserveAspectRatio', 'none');
   art.setAttribute('aria-hidden', 'true');
   art.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:16;display:none';
+  const duvet = document.createElementNS(ns, 'svg');
+  for (const [key, value] of Object.entries({x:735,y:1064,width:308,height:170,viewBox:'0 0 308 170',overflow:'hidden'})) duvet.setAttribute(key, value);
+  const duvetAtlas = document.createElementNS(ns, 'image');
+  duvetAtlas.setAttribute('href', 'assets/room-redraw/niki-lit.webp');
+  duvetAtlas.setAttribute('width', '1092');
+  duvetAtlas.setAttribute('height', '500');
+  duvet.append(duvetAtlas);
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Nana';
@@ -30,7 +37,7 @@
     const ids = [body, 8328, 8318, 8319];
     if (body === 8316 || body === 8317) ids.push(8320);
     ids.push(8322, 8323, blink ? 8327 : 8326, talking ? 8325 : 8324);
-    art.replaceChildren(...ids.map(layer), ...(pin ? [pin] : []));
+    art.replaceChildren(duvet, ...ids.map(layer), ...(pin ? [pin] : []));
     const catEyes = layers.get(8320);
     if (catEyes) catEyes.setAttribute('transform', body === 8316 ? 'translate(-1 -4)' : '');
     art.style.display = '';
