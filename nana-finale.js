@@ -159,7 +159,7 @@
       frame++;
       pose(body, frame < 17 && frame % 2 === 0, frame % 19 === 9);
     }, 130);
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) dialog.show();
     positionBubble();
   }
   function finish() {
@@ -195,7 +195,10 @@
       }
     }
   }
-  dialog.addEventListener('close', () => {clearInterval(timer); pending = null; pin?.remove(); pin = null; pose(8315);});
+  dialog.addEventListener('keydown', event => {
+    if (event.key === 'Escape') dialog.close();
+  });
+  dialog.addEventListener('close', () => {clearInterval(timer); pending = null; figure.style.opacity = ''; card.style.opacity = ''; dialog.style.pointerEvents = ''; pin?.remove(); pin = null; pose(8315);});
   button.onclick = () => speak(8316, 'Coucou ! Viens t’asseoir. Niki vient juste de se rendormir.', 'Hi! Come sit down. Niki just fell asleep again.', 'Fermer', 'Close', finish);
   function gpuConfetti(canvas, pieces) {
     const gl = canvas.getContext('webgl', {alpha:true, antialias:false});
@@ -355,10 +358,20 @@
     if (dialog.open) return false;
     pending = badge;
     preloadFigure();
-    art.style.display = 'none';
-    button.hidden = true;
+    figure.style.opacity = '0';
+    figure.style.willChange = 'opacity';
+    card.style.opacity = '0';
+    card.style.willChange = 'opacity';
+    dialog.style.pointerEvents = 'none';
+    speak(8316, 'Ah, t’es encore là ? Tant mieux. J’ai quelque chose pour toi.', 'Oh, you’re still here? Good. I have something for you.', 'Continuer', 'Continue', offer);
+    clearInterval(timer);
     room.classList.remove('nana-finale-present');
+    button.hidden = true;
     confetti(() => {
+      if (!dialog.open || pending !== badge) return;
+      figure.style.opacity = '';
+      card.style.opacity = '';
+      dialog.style.pointerEvents = '';
       speak(8316, 'Ah, t’es encore là ? Tant mieux. J’ai quelque chose pour toi.', 'Oh, you’re still here? Good. I have something for you.', 'Continuer', 'Continue', offer);
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
         figure.animate([{opacity:0}, {opacity:1}], {duration:680,easing:'ease-out'});
