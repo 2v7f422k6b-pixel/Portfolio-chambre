@@ -16,6 +16,9 @@
   duvetAtlas.setAttribute('width', '1092');
   duvetAtlas.setAttribute('height', '500');
   duvet.append(duvetAtlas);
+  const sleepingEyes = document.createElementNS(ns, 'svg');
+  for (const [key, value] of Object.entries({x:914,y:1188,width:66,height:24,viewBox:'0 200 66 24',overflow:'hidden'})) sleepingEyes.setAttribute(key, value);
+  sleepingEyes.append(duvetAtlas.cloneNode());
   const button = document.createElement('button');
   button.type = 'button';
   button.textContent = 'Nana';
@@ -36,8 +39,11 @@
   function pose(body, talking = false, blink = false) {
     const ids = [body, 8328, 8318, 8319];
     if (body === 8316 || body === 8317) ids.push(8320);
-    ids.push(8322, 8323, blink ? 8327 : 8326, talking ? 8325 : 8324);
-    art.replaceChildren(duvet, ...ids.map(layer), ...(pin ? [pin] : []));
+    art.replaceChildren(
+      duvet, ...ids.map(layer), ...(body === 8315 ? [sleepingEyes] : []),
+      layer(8322), layer(8323), layer(blink ? 8327 : 8326), layer(talking ? 8325 : 8324),
+      ...(pin ? [pin] : [])
+    );
     const catEyes = layers.get(8320);
     if (catEyes) catEyes.setAttribute('transform', body === 8316 ? 'translate(-1 -4)' : '');
     art.style.display = '';
