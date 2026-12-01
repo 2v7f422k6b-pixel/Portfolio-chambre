@@ -143,6 +143,43 @@
     `;
     document.head.appendChild(rules);
   }
+  // The transparent exports already share the room's coordinate system.
+  const pinkGum = document.createElementNS(svg.namespaceURI, 'g');
+  pinkGum.dataset.object = 'pink-gum';
+  pinkGum.setAttribute('role', 'button');
+  pinkGum.setAttribute('tabindex', '0');
+  pinkGum.setAttribute('aria-label', 'Playground Love');
+  const gumHit = document.createElementNS(svg.namespaceURI, 'rect');
+  for (const [name, value] of Object.entries({x:2171, y:1384, width:56, height:47, rx:16})) {
+    gumHit.setAttribute(name, value);
+  }
+  gumHit.classList.add('v2-hit');
+  const gumArt = document.createElementNS(svg.namespaceURI, 'image');
+  gumArt.setAttribute('width', '3072');
+  gumArt.setAttribute('height', '1732');
+  const gumFiles = ['IMG_8435.png', 'IMG_8436.png', 'IMG_8437.png', 'IMG_8438.png'];
+  const gumFrames = Promise.all(gumFiles.map(loadImage)).catch(() => null);
+  const showGumFrame = index => gumArt.setAttribute('href', folder + gumFiles[index]);
+  showGumFrame(0);
+  pinkGum.append(gumArt, gumHit);
+  svg.append(pinkGum);
+  let gumPlaying = false;
+  async function animatePinkGum() {
+    if (gumPlaying || quiet.matches) return;
+    gumPlaying = true;
+    try {
+      if (!(await gumFrames)) return;
+      for (const [index, duration] of [[1, 200], [2, 300], [3, 220]]) {
+        if (quiet.matches) break;
+        showGumFrame(index);
+        await new Promise(resolve => setTimeout(resolve, duration));
+      }
+    } finally {
+      showGumFrame(0);
+      gumPlaying = false;
+    }
+  }
+
   scene.append(underlay, svg);
   hotspots.dataset.roomV2Layer = '';
 
@@ -1611,6 +1648,7 @@
     event.preventDefault();
     event.stopPropagation();
     if (event.repeat) return;
+    if (item === pinkGum) animatePinkGum();
     if (['sailor','office'].includes(item.dataset.object))window.NanaProgress?.feat(item.dataset.object);
     if (item.dataset.object === 'night-lamp') window.NanaProgress?.feat('lights');
     if (item.dataset.object === 'night-lamp') document.getElementById('theme-toggle')?.click();
