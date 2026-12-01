@@ -10,7 +10,7 @@
     image.src = folder + file;
     return image.decode().then(() => image);
   }
-  const response = await fetch(folder + 'objets.svg?v=happy-berry-calques-1');
+  const response = await fetch(folder + 'objets.svg?v=alice-fiole-1');
   if (!response.ok) throw new Error('Room drawing unavailable');
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
   if (svg.localName !== 'svg') throw new Error('Invalid room drawing');
@@ -1236,18 +1236,10 @@
     const origin = (bottleBox.left + bottleBox.width/2 - sceneBox.left) + 'px ' +
       (bottleBox.top + bottleBox.height/2 - sceneBox.top) + 'px';
     const animations = [];
-    const table = new Image(), vial = new Image();
-    const base = document.getElementById('room-redraw-preview');
-    for (const layer of [table, vial]) {
-      layer.alt = '';
-      layer.dataset.roomV2Layer = '';
-      layer.style.cssText = 'position:absolute;left:61.84895833%;top:76.50115473%;width:3.41796875%;height:8.37182448%;pointer-events:none;';
-      layer.style.zIndex = getComputedStyle(base).zIndex;
-      layer.style.filter = getComputedStyle(base).filter;
-    }
-    table.src = folder + 'alice-table-sans-fiole.webp';
-    vial.src = folder + 'alice-fiole-debout.webp';
-    vial.style.transformOrigin = '58% 81%';
+    const vial = document.getElementById('room-alice-bottle-art');
+    if (!vial) return;
+    const vialImage = new Image();
+    vialImage.src = vial.querySelector('image').getAttribute('href');
     const landingArt = new Image();
     landingArt.src = folder + 'alice-rotation-' + (document.documentElement.dataset.theme === 'night' ? 'nuit' : 'jour') + '.webp?v=cordon-3';
     const landing = document.createElement('canvas');
@@ -1278,8 +1270,6 @@
       quiet.removeEventListener('change', finish);
       dialog.classList.remove('alice-entering');
       animations.forEach(animation => animation.cancel());
-      table.remove();
-      vial.remove();
       cancelAnimationFrame(rollFrame);
       landing.remove();
     }
@@ -1289,10 +1279,9 @@
     const picture = new Image();
     picture.src = drawing.getAttribute('href');
     timeout = setTimeout(finish, 4500);
-    Promise.all([picture, table, vial, landingArt].map(image => image.decode())).then(() => {
+    Promise.all([picture, vialImage, landingArt].map(image => image.decode())).then(() => {
       if (finished || !dialog.open) return;
       clearTimeout(timeout);
-      base.after(table, vial);
       const timing = {duration:3700, fill:'both'};
       const outgoing = scene.animate([
         {transformOrigin:origin, transform:'none', easing:'ease-in-out', offset:0},
