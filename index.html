@@ -597,26 +597,47 @@ html[data-theme="night"] #nana-glow-stars-layer .nana-phosphor-star {opacity:1!i
       #window-life .v2-meteor {animation:none;visibility:visible;}
     }
     /* Confine the outdoor drawings to the sky behind the skyline and chime. */
-    #window-life .marseille-gull-flight {
+    #play-scene > #marseille-gulls {
+      display: none;
+      position: absolute;
+      left: 56.4453125%;
+      top: 1.039261%;
+      width: 13.8671875%;
+      height: 27.829099%;
+      z-index: 4;
+      overflow: hidden;
+      pointer-events: none;
+      -webkit-mask: url("assets/room-redraw/masque-vol-mouettes.png") center / 100% 100% no-repeat;
+      mask: url("assets/room-redraw/masque-vol-mouettes.png") center / 100% 100% no-repeat;
+    }
+    html:not([data-theme="night"]) .room-redraw-preview #play-scene[data-landscape="marseille"] > #marseille-gulls {
+      display: block;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #marseille-gulls .marseille-gull-flight, #marseille-gulls :is(.marseille-gull-near, .marseille-gull-far) {
+        animation: none !important;
+      }
+    }
+    #marseille-gulls .marseille-gull-flight {
       animation: marseille-gull-crossing 17s linear infinite var(--gull-flight-delay, -6.2s);
     }
-    #window-life .marseille-gull-flight--second {
+    #marseille-gulls .marseille-gull-flight--second {
       --gull-flight-delay: -7.3s;
       --gull-flap-duration: 1.48s;
       --gull-flap-phase: -.55s;
       --gull-flap-fold: .61;
     }
-    #window-life .marseille-gull-flight--third {
+    #marseille-gulls .marseille-gull-flight--third {
       --gull-flight-delay: -5.8s;
       --gull-flap-duration: 1.82s;
       --gull-flap-phase: -.92s;
       --gull-flap-fold: .50;
     }
-    #window-life :is(.marseille-gull-near, .marseille-gull-far) {
+    #marseille-gulls :is(.marseille-gull-near, .marseille-gull-far) {
       animation: marseille-gull-flap var(--gull-flap-duration, 1.65s) ease-in-out infinite var(--gull-flap-phase, 0s);
     }
-    #window-life .marseille-gull-near { transform-origin: 2042px 465px; }
-    #window-life .marseille-gull-far { transform-origin: 2056px 468px; animation-delay: calc(var(--gull-flap-phase, 0s) - .13s); }
+    #marseille-gulls .marseille-gull-near { transform-origin: 2042px 465px; }
+    #marseille-gulls .marseille-gull-far { transform-origin: 2056px 468px; animation-delay: calc(var(--gull-flap-phase, 0s) - .13s); }
     @keyframes marseille-gull-crossing {
       0% { transform: translate(-160px, 12px); }
       91%, 100% { transform: translate(173px, -20px); }
@@ -1150,7 +1171,7 @@ html body #work-desktop .desktop-folder .folder-tile.work-browser-tile{
                 style.href = 'room-v2-ambient.css?v=sea-focus-1';
                 style.onload = () => {
                   const script = document.createElement('script');
-                  script.src = 'room-v2-ambient.js?v=alice-fiole-1';
+                  script.src = 'room-v2-ambient.js?v=marseille-gulls';
                   document.head.append(script);
                 };
                 document.head.append(style);
@@ -1433,63 +1454,6 @@ html body #work-desktop .desktop-folder .folder-tile.work-browser-tile{
                 <g class="cloud-front">
                   <image class="day-cloud" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/drawn-ui/nuage_jour_02.png" x="974" y="198" width="97" height="42" preserveAspectRatio="none"/>
                 </g>
-                <g class="marseille-gull-flight">
-                  <g transform="translate(1051 155) scale(0.53) translate(-2048 -463)">
-                    <g class="marseille-gull-far">
-                      <svg x="2053" y="465" width="58" height="26" overflow="hidden" viewBox="2053 465 58 26">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8444.png"/>
-                      </svg>
-                    </g>
-                    <g class="marseille-gull-body">
-                      <svg x="2024" y="455" width="50" height="29" overflow="hidden" viewBox="2024 455 50 29">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8443.png"/>
-                      </svg>
-                    </g>
-                    <g class="marseille-gull-near">
-                      <svg x="2001" y="428" width="54" height="45" overflow="hidden" viewBox="2001 428 54 45">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8442.png"/>
-                      </svg>
-                    </g>
-                  </g>
-                </g>
-                <g class="marseille-gull-flight marseille-gull-flight--second">
-                  <g transform="translate(1068 131) scale(0.43) translate(-2048 -463)">
-                    <g class="marseille-gull-far">
-                      <svg x="2053" y="465" width="58" height="26" overflow="hidden" viewBox="2053 465 58 26">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8444.png"/>
-                      </svg>
-                    </g>
-                    <g class="marseille-gull-body">
-                      <svg x="2024" y="455" width="50" height="29" overflow="hidden" viewBox="2024 455 50 29">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8443.png"/>
-                      </svg>
-                    </g>
-                    <g class="marseille-gull-near">
-                      <svg x="2001" y="428" width="54" height="45" overflow="hidden" viewBox="2001 428 54 45">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8442.png"/>
-                      </svg>
-                    </g>
-                  </g>
-                </g>
-                <g class="marseille-gull-flight marseille-gull-flight--third">
-                  <g transform="translate(1029 108) scale(0.36) translate(-2048 -463)">
-                    <g class="marseille-gull-far">
-                      <svg x="2053" y="465" width="58" height="26" overflow="hidden" viewBox="2053 465 58 26">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8444.png"/>
-                      </svg>
-                    </g>
-                    <g class="marseille-gull-body">
-                      <svg x="2024" y="455" width="50" height="29" overflow="hidden" viewBox="2024 455 50 29">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8443.png"/>
-                      </svg>
-                    </g>
-                    <g class="marseille-gull-near">
-                      <svg x="2001" y="428" width="54" height="45" overflow="hidden" viewBox="2001 428 54 45">
-                        <image width="3072" height="1732" data-resource-mode="play" data-resource-theme="day" data-resource-href="assets/room-redraw/IMG_8442.png"/>
-                      </svg>
-                    </g>
-                  </g>
-                </g>
               </g>
               <!-- Night: the moon and city remain part of the ORIGINAL illustration. -->
               <g class="outside-night">
@@ -1510,6 +1474,47 @@ html body #work-desktop .desktop-folder .folder-tile.work-browser-tile{
                 <image class="shooting-star" data-resource-mode="play" data-resource-theme="night" data-resource-href="assets/drawn-ui/etoile_filante_01.png" x="1145" y="102" width="18" height="18" preserveAspectRatio="none"/>
               </g>
 
+            </g>
+          </svg>
+          <svg id="marseille-gulls" data-room-v2-layer viewBox="942.63671875 9.789838337 231.58203125 262.150115473" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <g class="marseille-gull-flight">
+              <g transform="translate(1051 183) scale(0.53) translate(-2048 -463)">
+                <g class="marseille-gull-far">
+                  <image x="2053" y="465" width="58" height="26" href="assets/room-redraw/mouette-aile-lointaine.png"/>
+                </g>
+                <g class="marseille-gull-body">
+                  <image x="2024" y="455" width="50" height="29" href="assets/room-redraw/mouette-corps.png"/>
+                </g>
+                <g class="marseille-gull-near">
+                  <image x="2001" y="428" width="54" height="45" href="assets/room-redraw/mouette-aile-proche.png"/>
+                </g>
+              </g>
+            </g>
+            <g class="marseille-gull-flight marseille-gull-flight--second">
+              <g transform="translate(1068 162) scale(0.43) translate(-2048 -463)">
+                <g class="marseille-gull-far">
+                  <image x="2053" y="465" width="58" height="26" href="assets/room-redraw/mouette-aile-lointaine.png"/>
+                </g>
+                <g class="marseille-gull-body">
+                  <image x="2024" y="455" width="50" height="29" href="assets/room-redraw/mouette-corps.png"/>
+                </g>
+                <g class="marseille-gull-near">
+                  <image x="2001" y="428" width="54" height="45" href="assets/room-redraw/mouette-aile-proche.png"/>
+                </g>
+              </g>
+            </g>
+            <g class="marseille-gull-flight marseille-gull-flight--third">
+              <g transform="translate(1029 149) scale(0.36) translate(-2048 -463)">
+                <g class="marseille-gull-far">
+                  <image x="2053" y="465" width="58" height="26" href="assets/room-redraw/mouette-aile-lointaine.png"/>
+                </g>
+                <g class="marseille-gull-body">
+                  <image x="2024" y="455" width="50" height="29" href="assets/room-redraw/mouette-corps.png"/>
+                </g>
+                <g class="marseille-gull-near">
+                  <image x="2001" y="428" width="54" height="45" href="assets/room-redraw/mouette-aile-proche.png"/>
+                </g>
+              </g>
             </g>
           </svg>
           <svg id="hotspots" viewBox="0 0 1670 942" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Interactive objects in the bedroom">

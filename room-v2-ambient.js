@@ -451,7 +451,7 @@
     pink: '#v2-desert'
   };
   const windowEffects = {
-    marseille: '#window-life, #ufo-window-layer, .v2-ferry, .v2-sky-sparkles',
+    marseille: '#window-life, #marseille-gulls, #ufo-window-layer, .v2-ferry, .v2-sky-sparkles',
     japon: null,
     pink: '#desert-night-dust, #desert-window-light'
   };
