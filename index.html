@@ -221,7 +221,7 @@ html[data-theme="night"] #nana-glow-stars-layer .nana-phosphor-star {opacity:1!i
   </style>
 
   <style id="room-redraw-preview-style">
-    #play-scene > #room-redraw-preview {
+    #play-scene > :is(#room-redraw-preview, #room-ipad-accessories) {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -230,6 +230,7 @@ html[data-theme="night"] #nana-glow-stars-layer .nana-phosphor-star {opacity:1!i
       pointer-events: none;
       user-select: none;
     }
+    #room-ipad-accessories { z-index: 2; }
     #play-viewport.room-redraw-preview #play-scene > :not(#room-redraw-preview, [data-room-v2-layer]),
     #play-viewport.room-redraw-preview #hotspot-guide {
       display: none !important;
@@ -545,7 +546,7 @@ html[data-theme="night"] #nana-glow-stars-layer .nana-phosphor-star {opacity:1!i
     html[data-theme="night"] .room-redraw-preview .v2-lit-posters { display: inline; }
     html[data-theme="night"] .room-redraw-preview :is(.memory-tile,.memory-marble-art:not(.memory-hover)) { filter: url(#room-v2-night-ink); }
     /* Keep hand-drawn lights in daylight colours, above the recoloured artwork. */
-    html[data-theme="night"] .room-redraw-preview :is(#room-redraw-preview, #room-v2-underlay, #room-v2-ambient, .v2-night-posters, .poster-tape-layer, #paprika-butterfly) {
+    html[data-theme="night"] .room-redraw-preview :is(#room-redraw-preview, #room-ipad-accessories, #room-v2-underlay, #room-v2-ambient, .v2-night-posters, .poster-tape-layer, #paprika-butterfly) {
       filter: url(#room-v2-night-ink);
     }
     html[data-theme="night"] #play-viewport.room-redraw-preview #room-v2-ambient {
@@ -1077,6 +1078,13 @@ html body #work-desktop .desktop-folder .folder-tile.work-browser-tile{
             <img id="room-redraw-preview" src="assets/room-redraw/apercu-jour.webp?v=miffy-pieds-1"
                  alt="La chambre de Nana Color Studio redessinée, avec Marseille par la fenêtre."
                  draggable="false" nopin="nopin">
+            <svg id="room-ipad-accessories" data-room-v2-layer viewBox="0 0 3072 1732"
+                 preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <!-- The previous Pencil is part of the room background. -->
+              <polygon points="1175,1116 1203,1117 1300,1129 1312,1138 1300,1144 1175,1128" fill="#fcd6e3"/>
+              <image href="assets/room-redraw/IMG_8432.png" width="3072" height="1732"/>
+              <image href="assets/room-redraw/IMG_8433.png" width="3072" height="1732"/>
+            </svg>
           </template>
           <script>
             (() => {
@@ -1086,6 +1094,7 @@ html body #work-desktop .desktop-folder .folder-tile.work-browser-tile{
 
               preview.addEventListener('load', () => {
                 preview.hidden = false;
+                preview.after(template.content.lastElementChild.cloneNode(true));
                 viewport.classList.add('room-redraw-preview');
                 const style = document.createElement('link');
                 style.rel = 'stylesheet';
