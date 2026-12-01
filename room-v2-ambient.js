@@ -942,8 +942,8 @@
       fish.alt = '';
       const swimmer = document.createElement('div');
       swimmer.className = 'sea-swimmer sea-' + name;
-      fish.src = folder + 'mer/' + name + (still ? '-repos' : '') + '.webp' +
-        (name === 'manta' && !still ? '?v=queue-onde-2' : '');
+      const artwork = name === 'manta' ? 'manta-v2' : name;
+      fish.src = folder + 'mer/' + artwork + (still ? '-repos' : '') + '.webp';
       if (!still) swimmer.addEventListener('animationend', () => {
         swimmer.remove();
         fish.removeAttribute('src');
