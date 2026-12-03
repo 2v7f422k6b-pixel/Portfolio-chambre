@@ -10,7 +10,7 @@
     image.src = folder + file;
     return image.decode().then(() => image);
   }
-  const response = await fetch(folder + 'objets.svg?v=alice-fiole-1');
+  const response = await fetch(folder + 'objets.svg?v=office-cv-1');
   if (!response.ok) throw new Error('Room drawing unavailable');
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
   if (svg.localName !== 'svg') throw new Error('Invalid room drawing');
@@ -107,7 +107,7 @@
       html[data-theme="night"] .v2-baked-lighting .v2-piece-night { display:inline; }
       html[data-theme="night"] #play-viewport.v2-baked-test #paprika-butterfly,
       html[data-theme="night"] #play-viewport.room-redraw-preview #room-v2-ambient.v2-baked-lighting { filter:none; }
-      html[data-theme="night"] .v2-baked-lighting :is([data-object="office"] > rect:not(.v2-hit), [data-object="office"] > g, [data-cat-effects]) { filter:url(#room-v2-night-ink); }
+      html[data-theme="night"] .v2-baked-lighting :is(.office-wall-patch, .office-art, .cv-wall-art, [data-cat-effects]) { filter:url(#room-v2-night-ink); }
       html[data-theme="night"] .v2-baked-test #window-life .outside-day,
       html:not([data-theme="night"]) .v2-baked-test #window-life .outside-night { display:none; }
       @media (hover:none) {

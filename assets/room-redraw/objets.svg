@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" id="room-v2-ambient" data-room-v2-layer="" viewBox="0 0 3072 1732" preserveAspectRatio="none" role="group" aria-label="Objets animés de la chambre">
   <style>.tray-hit,.capsule-ready .handle-hit{display:none}.capsule-ready .tray-hit{display:inline}</style>
   <defs>
+    <path id="v2-desk-lamp-shape" d="M3025,640 3042,642 3051,652 3053,662 3046,680 3051,687 3050,702 3072,733 3072,757 3065,751 3039,707 3034,705 3031,737 3025,751 3014,766 2993,765 2960,752 2944,739 2934,727 2929,719 2931,711 2950,691 2965,681 2995,675 3010,650Z"/>
+    <mask id="v2-cv-behind-lamp" maskUnits="userSpaceOnUse" x="2889" y="537" width="162" height="241">
+      <rect x="2889" y="537" width="162" height="241" fill="white"/>
+      <use href="#v2-desk-lamp-shape" fill="black"/>
+    </mask>
     <image id="niki-bed-atlas" width="1092" height="500" href="assets/room-redraw/niki-lit.webp"/>
     <clipPath id="shelf-front" clipPathUnits="userSpaceOnUse">
       <path d="M106 0 H625 V308 L110 168 Z M0 223 L625 382 V1732 H0 Z"/>
@@ -72,12 +77,26 @@
     <image class="v2-piece-day" x="275" y="1013" width="262" height="156" href="assets/room-redraw/happy-berry-lit-jour.webp" pointer-events="none"/>
     <image class="v2-piece-night" display="none" x="275" y="1013" width="262" height="156" href="assets/room-redraw/happy-berry-lit-nuit.webp" pointer-events="none"/>
     <g data-object="happy-berry" role="button" tabindex="0" aria-label="Coussin Happy Berry" data-label-en="Happy Berry cushion"><g class="berry-flight"><g class="berry-left"><svg x="280" y="1074" width="114" height="68" viewBox="627 0 114 68" overflow="hidden"><use href="#character-art"/></svg></g><g class="berry-right"><svg x="456" y="1059" width="75" height="59" viewBox="550 0 75 59" overflow="hidden"><use href="#character-art"/></svg></g><svg x="363" y="1018" width="117" height="145" viewBox="431 0 117 145" overflow="hidden"><use href="#character-art"/></svg><rect class="v2-hit" x="280" y="1018" width="251" height="145" rx="35"/></g></g></g>
-<g data-object="office" role="button" tabindex="0" aria-label="Pancarte The Office" data-label-en="The Office sign">
-    <rect x="2754" y="514" width="170" height="74" fill="#fffae9"/><svg x="2806" y="497" width="233" height="98" viewBox="0 0 233 98" overflow="hidden"><use href="#character-art"/></svg><g transform="translate(2923 559) rotate(-2.8)" fill="#ff173b" font-family="Nana Trace UI, sans-serif" font-weight="400" font-size="33" pointer-events="none">
-      <text x="-106" y="-1" textLength="124" lengthAdjust="spacingAndGlyphs">ASSISTANT</text>
-      <text class="office-words" x="24" y="-1" textLength="82" lengthAdjust="spacingAndGlyphs">TO THE</text>
-      <text x="-106" y="24" textLength="212" lengthAdjust="spacingAndGlyphs">REGIONAL MANAGER</text>
-    </g><rect class="v2-hit" x="2806" y="497" width="233" height="98"/></g>
+  <g data-object="office" role="button" tabindex="0" aria-label="Pancarte The Office" data-label-en="The Office sign">
+    <!-- The previous sign is part of the room background. -->
+    <rect class="office-wall-patch" x="2754" y="514" width="170" height="74" fill="#fffae9" pointer-events="none"/>
+    <g class="office-art" pointer-events="none">
+      <image href="assets/room-redraw/IMG_8462.png" width="3072" height="1732"/>
+      <g transform="translate(2764 561) rotate(-2.2)" fill="#ff173b" font-family="Nana Trace UI, sans-serif" font-weight="400" font-size="33">
+        <text x="-106" y="-1" textLength="124" lengthAdjust="spacingAndGlyphs">ASSISTANT</text>
+        <text class="office-words" x="24" y="-1" textLength="82" lengthAdjust="spacingAndGlyphs">TO THE</text>
+        <text x="-106" y="24" textLength="212" lengthAdjust="spacingAndGlyphs">REGIONAL MANAGER</text>
+      </g>
+    </g>
+    <path class="v2-hit" d="M2653 534 L2734 530 L2756 503 L2778 528 L2877 528 L2874 596 L2650 600 Z"/>
+  </g>
+  <g data-open="cv" class="v2-device v2-cv-paper" role="button" tabindex="0" aria-label="Ouvrir le CV de Léna" data-label-en="Open Léna’s CV">
+    <g class="cv-wall-art" mask="url(#v2-cv-behind-lamp)" pointer-events="none">
+      <image href="assets/room-redraw/IMG_8461.png" width="3072" height="1732"/>
+      <text x="2970" y="609" transform="rotate(-3 2970 609)" text-anchor="middle" fill="#ff173b" font-family="Nana Trace UI, sans-serif" font-size="40" textLength="130" lengthAdjust="spacingAndGlyphs">CV LÉNA</text>
+    </g>
+    <path class="v2-hit" d="M2889 551 L3050 540 L3050 646 L3042 642 L3025 640 L3010 650 L2995 675 L2965 681 L2950 691 L2931 711 L2929 719 L2934 727 L2944 739 L2960 752 L2993 765 L3014 766 L3025 751 L3031 737 L3034 705 L3039 707 L3050 726 L3050 772 L2889 777 Z"/>
+  </g>
   <g data-object="kero" data-kero-state="asleep" role="button" tabindex="0" aria-label="Réveiller Kéro" data-label-en="Wake Kero">
     <svg x="2430" y="419" width="60" height="42" overflow="hidden" aria-hidden="true">
       <image class="v2-kero-faces" href="assets/room-redraw/kero-visages.webp" width="60" height="84"/>
