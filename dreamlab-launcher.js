@@ -7,7 +7,7 @@
   const style = document.createElement("style");
   style.id = "nana-dreamlab-launcher-style";
   style.textContent = `
-@font-face{font-family:NanaTraceStudio;src:url("assets/fonts/NanaTraceUI-Regular.woff2") format("woff2");font-display:swap}#nana-dreamlab-topbar,#nana-dreamlab-topbar *{font-family:NanaTraceStudio,"Comic Sans MS",cursive!important;font-style:normal!important;font-weight:400!important}
+@font-face{font-family:NanaTraceStudio;src:url("assets/fonts/nanatraceui-regular.woff2") format("woff2");font-display:swap}#nana-dreamlab-topbar,#nana-dreamlab-topbar *{font-family:NanaTraceStudio,"Comic Sans MS",cursive!important;font-style:normal!important;font-weight:400!important}
 #nana-dreamlab-language,#nana-dreamlab-close{clip-path:polygon(2% 0%,96% 2%,100% 94%,3% 100%,0% 7%)!important;box-shadow:2px 2px 0 #f10b3940!important;font-family:NanaTraceStudio,"Comic Sans MS",cursive!important;font-weight:400!important}#nana-dreamlab-close{display:flex;align-items:center;justify-content:center;padding:0;width:36px;height:30px}
 #nana-dreamlab-close::before,#nana-dreamlab-close::after{content:none!important;display:none!important}
 #nana-dreamlab-close img{display:block;width:30px;height:30px;object-fit:contain;pointer-events:none}
@@ -82,7 +82,7 @@
     x.type = "button";
     x.id = "nana-dreamlab-close";
     const closeArt = document.createElement("img");
-    closeArt.src = "assets/portfolio-ux/IMG_5035.png";
+    closeArt.src = "assets/portfolio-ux/bouton-fermer-5035.png";
     closeArt.alt = "";
     closeArt.setAttribute("aria-hidden", "true");
     x.append(closeArt);

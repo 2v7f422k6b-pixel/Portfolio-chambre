@@ -13,11 +13,11 @@
   const t=(fr,en)=>document.documentElement.lang.startsWith('en')?en:fr;
   const words=value=>typeof value==='string'?value:value?.[document.documentElement.lang.startsWith('en')?'en':'fr']||value?.fr||'';
   const notify=()=>document.dispatchEvent(new Event('nana-route-change'));
-  const frame='<img class="memory-frame" src="assets/drawn-ui/cadre_bouton.png" alt="" draggable="false">';
+  const frame='<img class="memory-frame" src="assets/drawn-ui/cadre-bouton.png" alt="" draggable="false">';
   const tin='<span class="memory-tin-body">'+frame+'<span class="memory-tin-label">Nana</span></span><span class="memory-tin-lid">'+frame+'<img class="memory-flower" src="assets/drawn-ui/fleur.png" alt=""></span>';
   const layer=document.createElement('div');layer.id='nana-memory-secret';layer.dataset.state='idle';layer.setAttribute('data-no-translate','');
   const roomMarkup=markup=>window.NanaResources?markup.replaceAll('src="assets/','data-resource-mode="play" data-resource-src="assets/').replaceAll('href="assets/','data-resource-mode="play" data-resource-href="assets/'):markup;
-  layer.innerHTML=roomMarkup('<div class="memory-wall"><div class="memory-cavity" aria-hidden="true"></div><button type="button" class="memory-find" hidden>'+tin+'</button><div class="memory-tile" aria-hidden="true"><svg viewBox="'+TILE.x+' '+TILE.y+' '+TILE.size+' '+TILE.size+'" preserveAspectRatio="none"><image class="memory-wall-day" data-resource-theme="day" href="assets/web/room-day.lossless.webp" width="1670" height="942" preserveAspectRatio="none"/><image class="memory-wall-night" data-resource-theme="night" href="assets/web/room-night.lossless.webp" width="1670" height="942" preserveAspectRatio="none"/></svg>'+frame+'</div></div><button class="memory-marble" type="button"><svg class="memory-marble-art" viewBox="94 144 714 696" aria-hidden="true"><image href="assets/beads/IMG_5213.png" width="1000" height="1000"/><ellipse cx="295" cy="314" rx="87" ry="33" transform="rotate(-36 295 314)" fill="#fff5e9" opacity=".8"/></svg></button><span class="memory-status" role="status" aria-live="polite"></span>');
+  layer.innerHTML=roomMarkup('<div class="memory-wall"><div class="memory-cavity" aria-hidden="true"></div><button type="button" class="memory-find" hidden>'+tin+'</button><div class="memory-tile" aria-hidden="true"><svg viewBox="'+TILE.x+' '+TILE.y+' '+TILE.size+' '+TILE.size+'" preserveAspectRatio="none"><image class="memory-wall-day" data-resource-theme="day" href="assets/web/room-day-lossless.webp" width="1670" height="942" preserveAspectRatio="none"/><image class="memory-wall-night" data-resource-theme="night" href="assets/web/room-night-lossless.webp" width="1670" height="942" preserveAspectRatio="none"/></svg>'+frame+'</div></div><button class="memory-marble" type="button"><svg class="memory-marble-art" viewBox="94 144 714 696" aria-hidden="true"><image href="assets/beads/perle-5213.png" width="1000" height="1000"/><ellipse cx="295" cy="314" rx="87" ry="33" transform="rotate(-36 295 314)" fill="#fff5e9" opacity=".8"/></svg></button><span class="memory-status" role="status" aria-live="polite"></span>');
   const start=point(PATH.start),wall=point([TILE.x,TILE.y]);
   layer.style.setProperty('--memory-marble-x',start.left);layer.style.setProperty('--memory-marble-y',start.top);
   layer.style.setProperty('--memory-wall-x',wall.left);layer.style.setProperty('--memory-wall-y',wall.top);
@@ -47,10 +47,10 @@
   for(const image of layer.querySelectorAll('[data-resource-src],[data-resource-href]'))window.NanaResources?.setSource(image,image.dataset.resourceSrc||image.dataset.resourceHref,{theme:image.dataset.resourceTheme});
   const dialog=document.createElement('dialog');dialog.id='nana-memory-box';dialog.setAttribute('aria-labelledby','memory-title');dialog.setAttribute('data-no-translate','');
   // Léna's box is the window itself. Only its empty transparent margins are cropped.
-  dialog.innerHTML=`<button type="button" class="memory-close memory-ui-frame"><img data-memory-src="assets/portfolio-ux/IMG_5035.png" alt=""></button>
+  dialog.innerHTML=`<button type="button" class="memory-close memory-ui-frame"><img data-memory-src="assets/portfolio-ux/bouton-fermer-5035.png" alt=""></button>
     <div class="memory-box-form">
       <svg class="memory-box-shape" viewBox="400 210 2200 2680" aria-hidden="true" focusable="false">
-        <image data-memory-href="assets/memorybox/IMG_5749.png" width="3000" height="3000"/>
+        <image data-memory-href="assets/memorybox/souvenir-5749.png" width="3000" height="3000"/>
       </svg>
       <div class="memory-lid-copy"><p class="memory-eyebrow"></p><h1 id="memory-title"></h1></div>
       <div class="memory-items"></div>
@@ -64,7 +64,7 @@
   let warmPromise=null;
   function warmBox(){
     if(warmPromise)return warmPromise;
-    const urls=[...new Set(['assets/memorybox/IMG_5749.png','assets/portfolio-ux/IMG_5035.png',...items().map(item=>item.thumbnail||(item.type==='image'?item.src:null)).filter(Boolean)])];
+    const urls=[...new Set(['assets/memorybox/souvenir-5749.png','assets/portfolio-ux/bouton-fermer-5035.png',...items().map(item=>item.thumbnail||(item.type==='image'?item.src:null)).filter(Boolean)])];
     warmPromise=Promise.all(urls.map(src=>new Promise(resolve=>{const image=new Image();image.onload=()=>{if(image.decode)image.decode().catch(()=>{}).then(resolve);else resolve();};image.onerror=resolve;image.src=src;})));
     return warmPromise;
   }
@@ -117,7 +117,7 @@
         button.style.left=clamp(item.x,5,95,x)+'%';button.style.top=clamp(item.y,5,95,y)+'%';
         button.style.width=clamp(item.width,8,60,28)+'%';button.style.height=clamp(item.height,15,70,55)+'%';
         button.style.setProperty('--memory-rotation',clamp(item.rotation,-25,25,rotation)+'deg');
-        const art=item.type==='image'||item.thumbnail?artwork(item,true):artwork({src:'assets/drawn-ui/notes_musique.png'},true);
+        const art=item.type==='image'||item.thumbnail?artwork(item,true):artwork({src:'assets/drawn-ui/notes-musique.png'},true);
         button.append(art);host.append(button);
       });
     }else{

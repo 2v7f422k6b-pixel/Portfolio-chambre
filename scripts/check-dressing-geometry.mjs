@@ -85,13 +85,13 @@ test('crochet skin is drawn before translucent fabric and shoulders respect stra
   const geo=fixture(),s={[key]:id,bags:'bag-crochet'},entries=[{id,z:9},{id:'bag-crochet',z:19}];
   await geo.ready(entries,s);const arm=geo.process(entries,s).find(e=>e.part==='bag-arm');assert(arm,id);
   const calls=arm.canvas.getContext('2d').calls;const skin=calls[0][0].getContext('2d');
-  assert(skin.calls.some(c=>c[0]?.src?.endsWith('IMG_5495.png')),'skin precedes fabric');
+  assert(skin.calls.some(c=>c[0]?.src?.endsWith('mains-mannequin-5495.png')),'skin precedes fabric');
   if(id.includes('sparkle'))assert(!skin.calls.some(c=>c[0]?.src===id),'transparent fabric must not erase skin');
   else assert(skin.rects.some(r=>r[3]===550),'straps mask the upper arm only');
  }
 });
 test('pink pullover and Miffy load distinct artist sleeves',async()=>{
- for(const [id,file] of [['top-pullover','IMG_6227.png'],['suit-miffy','IMG_6201.png'],['dress-floral','IMG_6230.png']]){
+ for(const [id,file] of [['top-pullover','calque-dressing-6227.png'],['suit-miffy','calque-dressing-6201.png'],['dress-floral','calque-dressing-6230.png']]){
   const geo=fixture(),s={tops:id,bags:'bag-crochet'},entries=[{id,z:9},{id:'bag-crochet',z:19}];await geo.ready(entries,s);
   const arm=geo.process(entries,s).find(e=>e.part==='bag-arm');
   const sleeves=arm.canvas.getContext('2d').calls.slice(1);
@@ -103,8 +103,8 @@ test('adjusted bags retain their full outline outside the garment shoulder',asyn
  for(const bag of ['bag-crochet','bag-brown']){
   const geo=fixture(),s={jackets:'jacket-george-sand',bags:bag};
   const parts=bag==='bag-crochet'?[{id:bag,z:19,fit:{sx:1,dx:74,dy:-149}}]:[
-   {src:'assets/dressing-lena/IMG_5544.png',z:19,fit:{sx:1,dx:74,dy:-149}},
-   {src:'assets/dressing-lena/IMG_5545.png',z:19,fit:{sx:1,dx:74,dy:-149}}];
+   {src:'assets/dressing-lena/sac-marron-5544.png',z:19,fit:{sx:1,dx:74,dy:-149}},
+   {src:'assets/dressing-lena/sac-marron-5545.png',z:19,fit:{sx:1,dx:74,dy:-149}}];
   const entries=[{id:s.jackets,z:12},...parts];await geo.ready(entries,s);
   const result=geo.process(entries,s),layer=result.find(e=>e.part===bag),ctx=layer.canvas.getContext('2d');
   assert.equal(ctx.calls.length,parts.length,'only bag artwork is drawn; no body/coat clipping mask');

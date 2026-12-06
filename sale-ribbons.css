@@ -3,7 +3,7 @@
 #art-tiles .art-tile--for-sale::after{
  content:"";position:absolute;left:-3%;top:-3%;
  width:44%;height:100%;
- background-image:url("assets/ruban_nana_transparent.png");
+ background-image:url("assets/ruban-nana-transparent.png");
  background-position:left top;background-size:contain;background-repeat:no-repeat;
  pointer-events:none;z-index:3
 }
@@ -18,7 +18,7 @@
 .viewer-layout--for-sale .viewer-artwork-wrap::after{
  content:"";position:absolute;top:-2%;left:-4%;
  width:45%;height:100%;
- background-image:url("assets/ruban_nana_transparent.png");
+ background-image:url("assets/ruban-nana-transparent.png");
  background-position:left top;background-size:contain;background-repeat:no-repeat;
  pointer-events:none;z-index:2
 }

@@ -4,16 +4,16 @@
 
   // Keep filenames identical to the files in assets/motion/ on GitHub.
   const MOTION = [
-    { id: 'animation-01', title: 'Animation 01', file: 'AB57AC59-AEA5-4DC9-8FB5-69E49036D06F.mov' },
-    { id: 'dream-1', title: 'Dream 1', file: 'dream-1_FYODQUKb.mp4' },
-    { id: 'dream-2', title: 'Dream 2', file: 'Dream 2.mov' },
-    { id: 'dream-5', title: 'Dream 5', file: 'Dream 5.mov' },
+    { id: 'animation-01', title: 'Animation 01', file: 'ab57ac59-aea5-4dc9-8fb5-69e49036d06f.mov' },
+    { id: 'dream-1', title: 'Dream 1', file: 'dream-1-fyodqukb.mp4' },
+    { id: 'dream-2', title: 'Dream 2', file: 'dream-2.mov' },
+    { id: 'dream-5', title: 'Dream 5', file: 'dream-5.mov' },
     { id: 'dream-4', published: false, title: 'Dream 4', file: 'Dream 4.mp4' },
     { id: 'animation-06', title: 'Animation 06', file: 'v1anim.mov' },
     { id: 'animation-07', published: false, title: 'Animation 07', file: 'F10FF10A-6F3F-45C6-9A38-7CA6B4BD1DA0.mp4' },
-    { id: 'animation-08', title: 'Animation 08', file: 'F10FF10A-6F3F-45C6-9A38-7CA6B4BD1DA0(1).mov' },
-    { id: 'coeur-nomade', title: 'Cœur nomade', file: 'coeur_nomade_animation.mov' },
-    { id: 'bird', title: 'Bird', file: 'bird_animation.mov' }
+    { id: 'animation-08', title: 'Animation 08', file: 'f10ff10a-6f3f-45c6-9a38-7ca6b4bd1da0-1.mov' },
+    { id: 'coeur-nomade', title: 'Cœur nomade', file: 'coeur-nomade-animation.mov' },
+    { id: 'bird', title: 'Bird', file: 'bird-animation.mov' }
   ];
 
   const $ = selector => document.querySelector(selector);

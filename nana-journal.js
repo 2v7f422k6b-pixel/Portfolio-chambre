@@ -15,14 +15,14 @@
     return '<svg class="nj-art '+cls+'" viewBox="'+src.box.join(' ')+'" aria-hidden="true" focusable="false"><defs><clipPath id="'+id+'"><rect x="'+x+'" y="'+y+'" width="'+width+'" height="'+height+'"/></clipPath></defs><image href="'+h(src.src)+'" width="'+src.width+'" height="'+src.height+'" clip-path="url(#'+id+')"/></svg>';
   };
   const button=(text,attrs='',cls='')=>'<button type="button" class="nj-button '+cls+'" '+attrs+'>'+text+'</button>';
-  const star='assets/drawn-ui/etoile_pleine.png';
+  const star='assets/drawn-ui/etoile-pleine.png';
   let active='stickers', page=0, previousFocus, toastTimer;
   const small=matchMedia('(max-width:760px)');
   let bookOpened=false,pageTotal=1,turning=false;
   const dialog=document.createElement('dialog');
   dialog.id='nana-journal';dialog.className='nj-notebook';dialog.setAttribute('data-no-translate','');
   dialog.setAttribute('aria-labelledby','nj-title');
-  dialog.innerHTML='<h1 id="nj-title" class="nj-sr-only"></h1><button class="nj-close" type="button" data-nj-close><img src="assets/portfolio-ux/IMG_5035.png" alt=""></button><button type="button" class="nj-cover" data-nj-open-cover aria-expanded="false"><span class="nj-cover-grain" aria-hidden="true"></span><span class="nj-cover-elastic" aria-hidden="true"></span><span class="nj-cover-stamp">NANA COLOR STUDIO</span><span class="nj-cover-label"></span><span class="nj-cover-star">'+img(star)+'</span><span class="nj-cover-note"></span><span class="nj-cover-invitation"></span></button><div class="nj-shell" inert><nav class="nj-tabs" aria-label="Carnet"></nav><section class="nj-main" aria-live="off"><div class="nj-content"></div></section><footer class="nj-book-footer"><button type="button" data-nj-cover-close></button><nav class="nj-pager" aria-label="Pages"></nav></footer><span class="nj-ribbon" aria-hidden="true"></span></div>';
+  dialog.innerHTML='<h1 id="nj-title" class="nj-sr-only"></h1><button class="nj-close" type="button" data-nj-close><img src="assets/portfolio-ux/bouton-fermer-5035.png" alt=""></button><button type="button" class="nj-cover" data-nj-open-cover aria-expanded="false"><span class="nj-cover-grain" aria-hidden="true"></span><span class="nj-cover-elastic" aria-hidden="true"></span><span class="nj-cover-stamp">NANA COLOR STUDIO</span><span class="nj-cover-label"></span><span class="nj-cover-star">'+img(star)+'</span><span class="nj-cover-note"></span><span class="nj-cover-invitation"></span></button><div class="nj-shell" inert><nav class="nj-tabs" aria-label="Carnet"></nav><section class="nj-main" aria-live="off"><div class="nj-content"></div></section><footer class="nj-book-footer"><button type="button" data-nj-cover-close></button><nav class="nj-pager" aria-label="Pages"></nav></footer><span class="nj-ribbon" aria-hidden="true"></span></div>';
 
   document.body.append(dialog);
   const content=dialog.querySelector('.nj-content'), pager=dialog.querySelector('.nj-pager');
@@ -74,7 +74,7 @@
   function renderMilestone(){
     if(!currentMilestone)return;
     const badge=currentMilestone,rank=ranks[badge.id];
-    milestone.innerHTML='<button type="button" class="nj-milestone-close" data-milestone-close aria-label="'+t('Fermer','Close')+'"><img src="assets/portfolio-ux/IMG_5035.png" alt=""></button><p class="nj-milestone-eyebrow">'+t('Mokona t’offre un badge !','Mokona has a badge for you!')+'</p><div class="nj-milestone-art">'+badgeDrawing(badge)+'</div><p class="nj-milestone-intro">'+t('Tu es maintenant…','You are now…')+'</p><h2 id="nj-milestone-title">'+h(t(...rank))+'</h2>'+(name(badge.name)===t(...rank)?'':'<p class="nj-milestone-name">'+h(name(badge.name))+'</p>')+'<p id="nj-milestone-rule">'+h(name(badge.rule))+'</p>'+(badge.id==='glance'?'<p class="nj-milestone-guide">'+t('Chaque découverte fait avancer ton exploration. Retrouve tes récompenses dans Mon carnet.','Every discovery moves your exploration forward. Find your rewards in My notebook.')+'</p>':'')+'<div class="nj-milestone-actions">'+button(t('Continuer à explorer','Keep exploring'),'data-milestone-close')+button(t('Mes badges','My badges'),'data-milestone-collection')+'</div>';
+    milestone.innerHTML='<button type="button" class="nj-milestone-close" data-milestone-close aria-label="'+t('Fermer','Close')+'"><img src="assets/portfolio-ux/bouton-fermer-5035.png" alt=""></button><p class="nj-milestone-eyebrow">'+t('Mokona t’offre un badge !','Mokona has a badge for you!')+'</p><div class="nj-milestone-art">'+badgeDrawing(badge)+'</div><p class="nj-milestone-intro">'+t('Tu es maintenant…','You are now…')+'</p><h2 id="nj-milestone-title">'+h(t(...rank))+'</h2>'+(name(badge.name)===t(...rank)?'':'<p class="nj-milestone-name">'+h(name(badge.name))+'</p>')+'<p id="nj-milestone-rule">'+h(name(badge.rule))+'</p>'+(badge.id==='glance'?'<p class="nj-milestone-guide">'+t('Chaque découverte fait avancer ton exploration. Retrouve tes récompenses dans Mon carnet.','Every discovery moves your exploration forward. Find your rewards in My notebook.')+'</p>':'')+'<div class="nj-milestone-actions">'+button(t('Continuer à explorer','Keep exploring'),'data-milestone-close')+button(t('Mes badges','My badges'),'data-milestone-collection')+'</div>';
   }
   function pendingBadge(collectionOnly=false){
     restoreDelivered();
@@ -201,7 +201,7 @@ const r=ratio(),pct=r.total?Math.round(r.count/r.total*100):0;trigger.querySelec
     dialog.classList.toggle('nj-looks-open',active==='looks');
     pageTotal=1;paperLayout(pages[active]());if(active==='looks')looks.hydrate();
     const index=tabs.findIndex(x=>x[0]===active);
-    pager.innerHTML=button(img('assets/drawn-ui/fleche_gauche.png'),'data-nj-turn="-1" aria-label="'+t('Page précédente','Previous page')+'" '+(index===0&&page===0?'disabled':''))+'<span>'+h(t(...tabLabel))+(pageTotal>1?' · '+(page+1)+' / '+pageTotal:'')+'</span>'+button(img('assets/drawn-ui/fleche_droite.png'),'data-nj-turn="1" aria-label="'+t('Page suivante','Next page')+'" '+(index===tabs.length-1&&page===pageTotal-1?'disabled':''));
+    pager.innerHTML=button(img('assets/drawn-ui/fleche-gauche.png'),'data-nj-turn="-1" aria-label="'+t('Page précédente','Previous page')+'" '+(index===0&&page===0?'disabled':''))+'<span>'+h(t(...tabLabel))+(pageTotal>1?' · '+(page+1)+' / '+pageTotal:'')+'</span>'+button(img('assets/drawn-ui/fleche-droite.png'),'data-nj-turn="1" aria-label="'+t('Page suivante','Next page')+'" '+(index===tabs.length-1&&page===pageTotal-1?'disabled':''));
   }
   function unfold(){
     window.NanaAnalytics?.record('journal/tab/'+active,1,true);

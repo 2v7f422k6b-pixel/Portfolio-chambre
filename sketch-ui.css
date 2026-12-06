@@ -968,10 +968,10 @@ html[data-theme="night"] body #work-desktop > .work-wallpaper > .work-bg-layer--
 }
 /* Older previews and cached HTML still use the original eager wallpaper markup. */
 html body #work-desktop > .work-wallpaper > .work-bg-layer--day:not([data-resource-background]) {
- background-image:url("assets/work%20mode%20jour.png")!important;
+ background-image:url("assets/work-mode-jour.png")!important;
 }
 html body #work-desktop > .work-wallpaper > .work-bg-layer--night:not([data-resource-background]) {
- background-image:url("assets/work%20mode%20nuit.png")!important;
+ background-image:url("assets/work-mode-nuit.png")!important;
 }
 html:not([data-theme="night"]) body #work-desktop > .work-wallpaper > .work-bg-layer--day {opacity:1!important}
 html:not([data-theme="night"]) body #work-desktop > .work-wallpaper > .work-bg-layer--night {opacity:0!important}

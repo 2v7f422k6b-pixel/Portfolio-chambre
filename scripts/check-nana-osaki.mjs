@@ -20,7 +20,7 @@ test('guitar case renders behind the mannequin with the strap in front and remov
  const env={slots:{...outfit.values,makeup:new Set()},data,BASE:data.base,HAT_HAIR_CORRECTIONS:{},FITTED:data.fitted,SPRITES:data.sprites,PULLOVERS:new Set(),bagFits:()=>({}),underJacketClip:()=>null,raisedCollar:()=>null,badgeCarrier:()=>null,correctedSource:id=>data.fitted[id]||data.sprites[id],BAG_CHARM_FILES:{}};
  const start=html.indexOf('function outfitLayers(){'),end=html.indexOf('let avatarRevision',start);vm.runInNewContext(html.slice(start,end),env);
  const layers=env.outfitLayers(),back=layers.find(e=>e.role==='bag-back'),front=layers.find(e=>e.role==='bag-front'),body=layers.find(e=>e.body),jacket=layers.find(e=>e.id==='jacket-nana-heart');
- assert.equal(back.src,'assets/dressing-lena/IMG_7239.png');assert.equal(front.src,'assets/dressing-lena/IMG_7236.png');assert(back.z<body.z);assert(front.z>jacket.z);
+ assert.equal(back.src,'assets/dressing-lena/bag-nana-guitar-7239.png');assert.equal(front.src,'assets/dressing-lena/bag-nana-guitar-front-7236.png');assert(back.z<body.z);assert(front.z>jacket.z);
  assert.equal(back.owner,'bag-nana-guitar');assert.equal(front.owner,'bag-nana-guitar');env.slots.bags=null;
  assert(!env.outfitLayers().some(e=>['bag-back','bag-front'].includes(e.role)));
  assert.equal(data.sprites['bag-nana-guitar'],'assets/dressing-lena/catalogue-nana-guitar-case.png');

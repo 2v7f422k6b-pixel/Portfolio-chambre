@@ -17,7 +17,7 @@
   }
   const bowl = new Image();
   bowl.alt = '';
-  bowl.src = 'assets/room-redraw/IMG_8227.png';
+  bowl.src = 'assets/room-redraw/calque-chambre-8227.png';
   place(bowl,0,0,width,height);
   const canvas = document.createElement('canvas');
   place(canvas,0,0,width,height);

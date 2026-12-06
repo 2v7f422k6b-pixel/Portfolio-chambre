@@ -5,20 +5,20 @@
   const base = document.currentScript.src;
   const url = name => new URL(`assets/drawn-ui/${name}.png`, base).href;
   const icons = {
-    '←':'fleche_gauche','→':'fleche_droite','↑':'fleche_haut','↓':'fleche_bas_telecharger',
-    '↗':'fleche_lien_agrandir','↶':'annuler','↷':'retablir','↻':'retourner_recommencer','⟳':'retourner_recommencer',
-    '‹':'chevron_gauche','›':'chevron_droit','▶':'lecture','▷':'lecture','Ⅱ':'pause','⏸':'pause',
-    '■':'arret','●':'enregistrement','＋':'ajouter','✕':'fermer_atelier','✖':'supprimer','×':'supprimer',
-    '✓':'valider','✔':'valider','✎':'crayon_pinceau','✏':'crayon_pinceau','⌫':'gomme',
-    '▣':'pot_packaging','▤':'fond','▦':'vue_grille','☷':'vue_liste','☰':'vue_liste',
-    '⌕':'loupe_typographique','☀':'soleil','☼':'soleil_marseille','☾':'lune','☽':'lune',
-    '✉':'enveloppe','⌂':'maison','▧':'image_couverture','♧':'artistes','✿':'fleur',
-    '★':'etoile_pleine','✦':'etincelle_pleine','✧':'etincelle_vide','✳':'ornement_certificat',
-    '♪':'note_musique','♫':'notes_musique','♩':'note_son_coupe','▂':'reseau_telephone','▰':'batterie_telephone'
+    '←':'fleche-gauche','→':'fleche-droite','↑':'fleche-haut','↓':'fleche-bas-telecharger',
+    '↗':'fleche-lien-agrandir','↶':'annuler','↷':'retablir','↻':'retourner-recommencer','⟳':'retourner-recommencer',
+    '‹':'chevron-gauche','›':'chevron-droit','▶':'lecture','▷':'lecture','Ⅱ':'pause','⏸':'pause',
+    '■':'arret','●':'enregistrement','＋':'ajouter','✕':'fermer-atelier','✖':'supprimer','×':'supprimer',
+    '✓':'valider','✔':'valider','✎':'crayon-pinceau','✏':'crayon-pinceau','⌫':'gomme',
+    '▣':'pot-packaging','▤':'fond','▦':'vue-grille','☷':'vue-liste','☰':'vue-liste',
+    '⌕':'loupe-typographique','☀':'soleil','☼':'soleil-marseille','☾':'lune','☽':'lune',
+    '✉':'enveloppe','⌂':'maison','▧':'image-couverture','♧':'artistes','✿':'fleur',
+    '★':'etoile-pleine','✦':'etincelle-pleine','✧':'etincelle-vide','✳':'ornement-certificat',
+    '♪':'note-musique','♫':'notes-musique','♩':'note-son-coupe','▂':'reseau-telephone','▰':'batterie-telephone'
   };
   const tokens = new RegExp('['+Object.keys(icons).join('')+'](?:[\\uFE0E\\uFE0F])?|\\+','gu');
   const skip = 'script,style,textarea,input,select,option,code,pre,noscript,svg,[contenteditable],.lena-icon,.nana-window-close,[data-nana-script]';
-  const labels = {lecture:'Lire',pause:'Pause',arret:'Arrêter',enregistrement:'Enregistrer',ajouter:'Ajouter',supprimer:'Supprimer',fermer_atelier:'Fermer',valider:'Valider',annuler:'Annuler',retablir:'Rétablir'};
+  const labels = {lecture:'Lire',pause:'Pause',arret:'Arrêter',enregistrement:'Enregistrer',ajouter:'Ajouter',supprimer:'Supprimer','fermer-atelier':'Fermer',valider:'Valider',annuler:'Annuler',retablir:'Rétablir'};
   function icon(name, glyph, doc=document) {
     const img=doc.createElement('span');
     img.className='lena-icon';
@@ -57,7 +57,7 @@
     nodes.forEach(replaceText);
   }
   function fixedIcons(){
-    for(const [selector,name] of [['#menu-search > svg','loupe_barre_du_haut'],['#nana-admin-trigger > svg','cadenas_atelier']]){
+    for(const [selector,name] of [['#menu-search > svg','loupe-barre-du-haut'],['#nana-admin-trigger > svg','cadenas-atelier']]){
       document.querySelectorAll(selector).forEach(svg=>{
         const image=icon(name,'');image.setAttribute('aria-hidden','true');svg.replaceWith(image);
       });

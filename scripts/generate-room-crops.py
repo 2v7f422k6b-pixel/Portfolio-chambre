@@ -14,7 +14,7 @@ manifest = []
 
 def compact(match):
     tag = match.group(0)
-    source = re.search(r'data-resource-href="assets/(?:room-compact/)?(IMG_\d+\.png)"', tag)
+    source = re.search(r'data-resource-href="assets/(?:room-compact/)?([a-z0-9-]+\.png)"', tag)
     if not source or 'data-resource-mode="play"' not in tag:
         return tag
     path = ROOT / 'assets' / source[1]

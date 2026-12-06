@@ -11,7 +11,7 @@ test('fifteen held props use three distinct, aligned artist exports and retain s
   assert.equal(new Set(Object.values(parts)).size,3);
   for(const path of Object.values(parts)){const png=readFileSync(new URL('../'+path,import.meta.url));assert.equal(png.readUInt32BE(16),2048);assert.equal(png.readUInt32BE(20),3072);}
  }
- assert.equal(data.heldParts['held-miffy-bottle'].object,'assets/dressing-lena/IMG_6713.png');
+ assert.equal(data.heldParts['held-miffy-bottle'].object,'assets/dressing-lena/held-miffy-bottle-6713.png');
  assert.equal(data.sprites['held-miffy-bottle'],data.heldParts['held-miffy-bottle'].object);
 });
 test('new cherry socks layer over tights and heart pyjamas use two independent slots',async()=>{
@@ -26,6 +26,6 @@ test('new cherry socks layer over tights and heart pyjamas use two independent s
 });
 test('Nana Color Studio T-shirt is an independent top',()=>{
  assert.equal(data.items['top-nana-color-studio'][1],'tops');
- assert.equal(data.fitted['top-nana-color-studio'],'assets/dressing-lena/IMG_6658.png');
+ assert.equal(data.fitted['top-nana-color-studio'],'assets/dressing-lena/top-nana-color-studio-6658.png');
 });
 

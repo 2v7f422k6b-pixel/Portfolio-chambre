@@ -4,7 +4,7 @@
   'use strict';
   const base = document.currentScript.src;
   const heartURL = new URL('assets/heart-lena.svg', base).href;
-  const closeURL = new URL('assets/portfolio-ux/IMG_5035.png', base).href;
+  const closeURL = new URL('assets/portfolio-ux/bouton-fermer-5035.png', base).href;
   const cssURL = new URL('window-chrome.css?v=20261108-routes', base).href;
   const decorated = new WeakSet();
   const frames = new WeakSet();
@@ -21,7 +21,7 @@
     button.className = 'nana-copy-link';
     button.dataset.noTranslate = '';
     button.dataset.copyLink = '';
-    button.append(image(doc, new URL('assets/drawn-ui/fleche_lien_agrandir.png', base).href, 'nana-share-art'));
+    button.append(image(doc, new URL('assets/drawn-ui/fleche-lien-agrandir.png', base).href, 'nana-share-art'));
     // A Polaroid's enlarged viewer lives inside its own document.
     if (doc !== document) button.addEventListener('click', () => copyFrom(button));
     labelShare(button);

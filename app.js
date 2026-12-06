@@ -15,7 +15,7 @@ const ART = [
   ['Sunglasses','sunglasses.jpg'],
   ['Clown','clown.jpg'],
   // Keep the original ID for existing links; display the re-uploaded artwork.
-  ['The Pink Castle','pink-castle.jpg','assets/previews/photos/IMG_1458.webp'],
+  ['The Pink Castle','pink-castle.jpg','assets/previews/photos/poster-artwork-1458.webp'],
   ['Snowy City','snow-city.jpg'],
   ['Still Life','still-life.jpg'],
   ['Motorcycle','motorbike.jpg'],
@@ -569,7 +569,7 @@ function openPokemonCard(){
  html body #window-shade #window:has(.nana-profile-card)>.window-top{position:absolute!important;top:max(8px,env(safe-area-inset-top))!important;right:max(12px,env(safe-area-inset-right))!important;z-index:10!important;display:block!important;width:38px!important;height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-image:none!important;box-shadow:none!important}
  html body #window-shade #window:has(.nana-profile-card)>.window-top>.nana-window-heart,html body #window-shade #window:has(.nana-profile-card)>.window-top>.sketch-ui-svg{display:none!important}
  html body #window-shade #window:has(.nana-profile-card) #window-title{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%)!important}
- html body #window-shade #window:has(.nana-profile-card) #window-close{position:absolute!important;top:0!important;right:0!important;width:38px!important;height:38px!important;min-width:38px!important;padding:5px!important;margin:0!important;background:#fff!important;border:2px solid #ff173b!important;border-image:url('assets/drawn-ui/cadre_bouton.png') 20 / 3px / 0 stretch!important;border-radius:3px 5px 2px 4px!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+ html body #window-shade #window:has(.nana-profile-card) #window-close{position:absolute!important;top:0!important;right:0!important;width:38px!important;height:38px!important;min-width:38px!important;padding:5px!important;margin:0!important;background:#fff!important;border:2px solid #ff173b!important;border-image:url('assets/drawn-ui/cadre-bouton.png') 20 / 3px / 0 stretch!important;border-radius:3px 5px 2px 4px!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
  html body #window-shade #window:has(.nana-profile-card) #window-close img{width:28px!important;height:28px!important;object-fit:contain!important}
  html body #app #window-shade #window:has(.nana-profile-card) #window-content{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;max-height:none!important;box-sizing:border-box!important;background:transparent!important;border:0!important;box-shadow:none!important;padding:var(--card-top-space) 12px var(--card-bottom-space)!important;overflow:hidden!important}
  html body #window-shade #window:has(.nana-profile-card) .nana-copy-link{display:none!important}
@@ -594,7 +594,7 @@ function openPokemonCard(){
  .nana-profile-card .card-damage{font-size:7cqw;font-weight:normal}
  .nana-profile-card .card-section-label{display:none}
  .nana-card-rule{display:block;width:100%;height:4px;flex:0 0 4px;pointer-events:none}
- .nana-profile-card .card-energy{display:inline-flex;align-items:center;justify-content:center;width:6.6cqw;height:6.6cqw;flex:0 0 auto;border-radius:0!important;padding:1px;background:linear-gradient(#fff4e8,#fff4e8) content-box!important;border:3px solid transparent!important;border-image:url("assets/drawn-ui/cadre_bouton.png") 12 / 3px / 0 stretch!important;box-sizing:border-box}
+ .nana-profile-card .card-energy{display:inline-flex;align-items:center;justify-content:center;width:6.6cqw;height:6.6cqw;flex:0 0 auto;border-radius:0!important;padding:1px;background:linear-gradient(#fff4e8,#fff4e8) content-box!important;border:3px solid transparent!important;border-image:url("assets/drawn-ui/cadre-bouton.png") 12 / 3px / 0 stretch!important;box-sizing:border-box}
  .nana-profile-card .card-energy img{position:static;width:75%;height:75%;object-fit:contain}
  .nana-profile-card .card-cost{display:flex;flex-wrap:nowrap;gap:.6cqw;justify-content:center;align-items:center}
  .nana-profile-card .card-matchups{display:grid;grid-template-columns:1fr 1.7fr 1fr;gap:2cqw;padding:1.5cqw 0;margin:0;text-align:center}
@@ -607,13 +607,13 @@ function openPokemonCard(){
  @keyframes nana-card-foil{0%,100%{transform:translate3d(-25%,0,0)}50%{transform:translate3d(25%,0,0)}}
  @media(prefers-reduced-motion:reduce){.nana-profile-card::after{animation:none;background-position:50% 50%}}
 .nana-card-actions{position:absolute;top:max(8px,env(safe-area-inset-top));right:calc(max(12px,env(safe-area-inset-right)) + 48px);z-index:10;display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0;max-width:calc(100% - 76px);color:#cf123a;text-align:right}
- .nana-card-actions a,.nana-card-actions button{font:inherit;font-size:14px;color:inherit;background:#fff2f5;padding:5px 9px;border:0;border-image:url('assets/drawn-ui/cadre_bouton.png') 20 / 3px / 0 stretch;text-decoration:none;min-height:32px;box-sizing:border-box;cursor:pointer}
+ .nana-card-actions a,.nana-card-actions button{font:inherit;font-size:14px;color:inherit;background:#fff2f5;padding:5px 9px;border:0;border-image:url('assets/drawn-ui/cadre-bouton.png') 20 / 3px / 0 stretch;text-decoration:none;min-height:32px;box-sizing:border-box;cursor:pointer}
  .nana-card-actions [hidden]{display:none!important}.nana-card-actions p{max-width:220px;margin:0;padding:5px 9px;background:#fff2f5;font-size:13px}.nana-card-actions [role=status]:empty{display:none}
  @media(max-aspect-ratio:6/5){html body #app #window-shade #window:has(.nana-profile-card){--card-top-space:calc(54px + env(safe-area-inset-top))}}
 </style><div class="nana-card-stage"><article class="nana-profile-card" data-no-translate aria-label="${t('Carte de personnage de Léna','Léna’s character card')}">
  <svg class="card-outline" viewBox="0 0 630 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M34 15 Q170 13 315 15 T596 15 Q615 15 615 34 Q613 270 615 500 T615 966 Q615 985 596 985 Q460 987 315 985 T34 985 Q15 985 15 966 Q17 730 15 500 T15 34 Q15 15 34 15Z" fill="none" stroke="#f58bb0" stroke-width="24"/><path d="M35 28 Q170 26 315 28 T595 28 Q602 28 602 36 Q600 270 602 500 T602 964 Q602 972 594 972 Q460 974 315 972 T36 972 Q28 972 28 964 Q30 730 28 500 T28 36 Q28 28 35 28Z" fill="none" stroke="#cf123a" stroke-width="1.7"/></svg>
  <div class="card-edition">${t('Édition limitée','Limited edition')}</div>
- <header><h2>Léna</h2><span class="card-hp">40 ${t('PV','HP')}<span class="card-energy" aria-hidden="true"><img src="assets/drawn-ui/etoile_pleine.png" alt=""></span></span></header>
+ <header><h2>Léna</h2><span class="card-hp">40 ${t('PV','HP')}<span class="card-energy" aria-hidden="true"><img src="assets/drawn-ui/etoile-pleine.png" alt=""></span></span></header>
  <div class="card-recharge">${t('rechargeable au café','coffee-rechargeable')}</div>
  <div class="nana-profile-art" role="img" aria-label="${t('Personnage illustré de Léna','Illustrated character of Léna')}">
  <img src="assets/dressing-lena/lena-card-illustration-v2.jpeg" alt="">
@@ -623,7 +623,7 @@ function openPokemonCard(){
  ${rule()}
  <section class="card-attack"><span class="card-cost"><span class="card-energy" aria-hidden="true"><img src="assets/heart-lena.svg" alt=""></span><span class="card-energy" aria-hidden="true"><img src="assets/heart-lena.svg" alt=""></span></span><div><span class="card-section-label">${t('Attaque','Attack')}</span><h3>${t('Tunnel','Tunnel')}</h3><p>${t('Part d’un détail et en fait toute une histoire.<br>Ajoute 10 dégâts si le sujet de départ a été oublié.','Turns one small detail into a whole story.<br>Add 10 damage if the original topic has been forgotten.')}</p></div><strong class="card-damage">30+</strong></section>
  ${rule()}
- <section class="card-attack"><span class="card-cost"><span class="card-energy" aria-hidden="true"><img src="assets/drawn-ui/IMG_5523.png" alt=""></span></span><div><span class="card-section-label">${t('Attaque','Attack')}</span><h3>${t('Trop chou pour toi','Too cute for you')}</h3><p>${t('L’adversaire abandonne le combat.','The opponent gives up the fight.')}</p></div><strong class="card-damage">30</strong></section>
+ <section class="card-attack"><span class="card-cost"><span class="card-energy" aria-hidden="true"><img src="assets/drawn-ui/interface-5523.png" alt=""></span></span><div><span class="card-section-label">${t('Attaque','Attack')}</span><h3>${t('Trop chou pour toi','Too cute for you')}</h3><p>${t('L’adversaire abandonne le combat.','The opponent gives up the fight.')}</p></div><strong class="card-damage">30</strong></section>
  ${rule()}
  <dl class="card-matchups">
  <div><dt>${t('Faiblesse','Weakness')}</dt><dd>${t('Les librairies','Bookshops')}<strong>×2</strong></dd></div>
@@ -725,7 +725,7 @@ document.addEventListener('click',event=>{
 function showPhone(){
  $('#special-title').textContent='Contact';
  closeSpecial();closeWindow();specialShade.hidden=false;specialShade.style.pointerEvents='auto';
- specialHost.innerHTML=`<div class="phone-device" aria-label="Contact"><div class="phone-screen"><div class="phone-wallpaper"></div><div class="phone-status"><time id="phone-time"></time><svg class="phone-island-svg" width="91" height="25" viewBox="0 0 91 25" aria-hidden="true" focusable="false" style="display:block;flex:0 0 91px;width:91px;height:25px;overflow:visible"><path d="M12.5 0 H78.5 A12.5 12.5 0 0 1 78.5 25 H12.5 A12.5 12.5 0 0 1 12.5 0 Z" fill="#241d2c"/></svg><span aria-hidden="true">▂ ▰</span></div><div class="phone-app-row"><button class="phone-app" data-phone-app="contacts"><span class="ios-icon" aria-hidden="true"><img class="phone-drawn-icon" src="assets/smartphone/contacts%20smartphone.png" alt="" draggable="false"></span><span>Contacts</span></button><button class="phone-app" data-phone-app="mail"><span class="ios-icon mail" aria-hidden="true"><img class="phone-drawn-icon" src="assets/smartphone/mail%20smartphone.png" alt="" draggable="false"></span><span>Mail</span></button><button class="phone-app" data-phone-app="instagram"><span class="ios-icon ig" aria-hidden="true"><img class="phone-drawn-icon" src="assets/smartphone/insta%20smartphone.png" alt="" draggable="false"></span><span>Instagram</span></button></div><div class="phone-home-line"></div><div class="phone-page" id="phone-page" hidden></div></div></div>`;
+ specialHost.innerHTML=`<div class="phone-device" aria-label="Contact"><div class="phone-screen"><div class="phone-wallpaper"></div><div class="phone-status"><time id="phone-time"></time><svg class="phone-island-svg" width="91" height="25" viewBox="0 0 91 25" aria-hidden="true" focusable="false" style="display:block;flex:0 0 91px;width:91px;height:25px;overflow:visible"><path d="M12.5 0 H78.5 A12.5 12.5 0 0 1 78.5 25 H12.5 A12.5 12.5 0 0 1 12.5 0 Z" fill="#241d2c"/></svg><span aria-hidden="true">▂ ▰</span></div><div class="phone-app-row"><button class="phone-app" data-phone-app="contacts"><span class="ios-icon" aria-hidden="true"><img class="phone-drawn-icon" src="assets/smartphone/contacts-smartphone.png" alt="" draggable="false"></span><span>Contacts</span></button><button class="phone-app" data-phone-app="mail"><span class="ios-icon mail" aria-hidden="true"><img class="phone-drawn-icon" src="assets/smartphone/mail-smartphone.png" alt="" draggable="false"></span><span>Mail</span></button><button class="phone-app" data-phone-app="instagram"><span class="ios-icon ig" aria-hidden="true"><img class="phone-drawn-icon" src="assets/smartphone/insta-smartphone.png" alt="" draggable="false"></span><span>Instagram</span></button></div><div class="phone-home-line"></div><div class="phone-page" id="phone-page" hidden></div></div></div>`;
  updateClocks();
 }
 function phonePage(title,html,right=''){
@@ -1002,7 +1002,7 @@ updatePlayer();
  document.head.append(style);
  const bubble=document.createElement('aside');
  bubble.id='nana-help-bubble';bubble.hidden=true;bubble.setAttribute('data-no-translate','');
- bubble.innerHTML='<svg viewBox="0 0 230 82" preserveAspectRatio="none" aria-hidden="true"><path/></svg><button type="button" data-first-help></button><button type="button" data-first-dismiss><img src="assets/portfolio-ux/IMG_5035.png" alt=""></button>';
+ bubble.innerHTML='<svg viewBox="0 0 230 82" preserveAspectRatio="none" aria-hidden="true"><path/></svg><button type="button" data-first-help></button><button type="button" data-first-dismiss><img src="assets/portfolio-ux/bouton-fermer-5035.png" alt=""></button>';
  document.body.append(bubble);
  const t=(fr,en)=>document.documentElement.lang==='en'?en:fr;
  function localize(){

@@ -9,7 +9,7 @@ test('Happy Berry, BLAST and Kero unlock their own collections by click, Enter a
  const document={getElementById:id=>['hotspots','play-scene'].includes(id)?svg:id==='nana-poppy-petal-style'?{}:null};
  class Event{constructor(type,options){this.type=type;Object.assign(this,options);}}
  vm.runInNewContext(readFileSync(new URL('../room-zone-registry.js',import.meta.url),'utf8'),{window,document,setTimeout(){},Event,MouseEvent:Event});
- const zone=window.NANA_ROOM_ZONES.find(z=>z.id==='happy-berry');assert.equal(zone.file,'IMG_7121.png');assert.equal(zone.number,47);
+ const zone=window.NANA_ROOM_ZONES.find(z=>z.id==='happy-berry');assert.equal(zone.file,'happy-berry-7121.png');assert.equal(zone.number,47);
  const target={dataset:{roomZoneId:'happy-berry'},closest:selector=>selector.includes('data-room-zone-id')?target:null,dispatchEvent:e=>dispatch(e.type)};
  function dispatch(type,key){const event={type,key,target,preventDefault(){},stopImmediatePropagation(){this.stopped=true;}};for(const fn of events.get(type)||[]){fn(event);if(event.stopped)break;}}
  assert(!window.NANA_ROOM_ZONES.some(z=>/713[34]/.test(z.file||'')),'The shelf is not an interactive room zone');
@@ -23,16 +23,16 @@ test('Happy Berry, BLAST and Kero unlock their own collections by click, Enter a
  actions.length=0;dispatch('keydown','Escape');assert.equal(actions.length,0);
 });
 test('Happy Berry day and night exports keep the same full-room canvas and use the shared white contour',()=>{
- for(const n of [7121,7122,7126,7127,7131,7132,7133,7134]){const file=readFileSync(new URL('../assets/IMG_'+n+'.png',import.meta.url));assert.equal(file.readUInt32BE(16),3072);assert.equal(file.readUInt32BE(20),1732);}
+ for(const n of [7121,7122,7126,7127,7131,7132,7133,7134]){const file=readFileSync(new URL('../assets/happy-berry-'+n+'.png',import.meta.url));assert.equal(file.readUInt32BE(16),3072);assert.equal(file.readUInt32BE(20),1732);}
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- assert.match(html,/class="berry-day"[^>]+data-resource-theme="day"[^>]+IMG_7121/);
- assert.match(html,/class="berry-night"[^>]+data-resource-theme="night"[^>]+IMG_7122/);
- assert.match(html,/class="blast-day"[^>]+data-resource-theme="day"[^>]+IMG_7126/);
- assert.match(html,/class="blast-night"[^>]+data-resource-theme="night"[^>]+IMG_7127/);
+ assert.match(html,/class="berry-day"[^>]+data-resource-theme="day"[^>]+happy-berry-7121/);
+ assert.match(html,/class="berry-night"[^>]+data-resource-theme="night"[^>]+happy-berry-7122/);
+ assert.match(html,/class="blast-day"[^>]+data-resource-theme="day"[^>]+happy-berry-7126/);
+ assert.match(html,/class="blast-night"[^>]+data-resource-theme="night"[^>]+happy-berry-7127/);
  assert.match(html,/class="sakura-day kero-art"[^>]+data-resource-theme="day"[^>]+assets\/kero\/asleep-day\.png/);
  assert.match(html,/class="sakura-night kero-art"[^>]+data-resource-theme="night"[^>]+assets\/kero\/asleep-night\.png/);
  assert(html.indexOf('class="sakura-day shelf-art"')<html.indexOf('class="sakura-day kero-art"'));
- const outlines=readFileSync(new URL('../pixel-outlines.js',import.meta.url),'utf8');assert.match(outlines,/files.push\('IMG_7121.png'\)/);assert.match(outlines,/cushionTapTimer/);
+ const outlines=readFileSync(new URL('../pixel-outlines.js',import.meta.url),'utf8');assert.match(outlines,/files.push\('happy-berry-7121.png'\)/);assert.match(outlines,/cushionTapTimer/);
 });
 
 test('compact Kero frames exactly match the original artist pixels and registration',()=>{

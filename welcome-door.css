@@ -1,4 +1,4 @@
-@font-face{font-family:DoorHand;src:url(assets/fonts/NanaTraceUI-Regular.woff2)}
+@font-face{font-family:DoorHand;src:url(assets/fonts/nanatraceui-regular.woff2)}
 .door-screen{position:fixed;inset:0;background:#fff8df;z-index:20;display:block;overflow:hidden}
 .door-screen > svg{position:absolute;inset:0}
 .door-screen svg{width:100%;height:100%;display:block}

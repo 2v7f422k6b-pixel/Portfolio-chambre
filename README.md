@@ -107,7 +107,7 @@ par rubrique : `secrets`, `jeux`, `dressing`, `stickers`, `titres`, `cadeaux`.
   `crop` règle le cadrage visuel du PNG sans modifier le dessin source ;
   `x`, `y`, `width`, `height` (pourcentages du fond) et `rotation` règlent sa position.
   Toucher un accessoire affiche son contenu ; « Reposer dans la boîte » revient
-  au fond. La fenêtre utilise la boîte dessinée `assets/memorybox/IMG_5749.png`,
+  au fond. La fenêtre utilise la boîte dessinée `assets/memorybox/souvenir-5749.png`,
   accompagnée des six souvenirs fournis (cassette, Playmobil, Jojo, bracelet,
   cocotte et médiator). Aucun faux souvenir n’est publié.
 - La découverte est attribuée après la chute complète, une seule fois. La sortie

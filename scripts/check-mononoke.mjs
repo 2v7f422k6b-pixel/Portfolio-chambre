@@ -28,5 +28,5 @@ test('knife uses three ordered layers while its catalogue image is the object al
  assert.equal(grip.length,3);assert(grip[0].z<grip[1].z&&grip[1].z<grip[2].z);
  assert.equal(grip[0].src,data.heldParts['held-mononoke-knife'].wrist);
  assert.equal(data.sprites['held-mononoke-knife'],data.heldParts['held-mononoke-knife'].object);
- assert(!JSON.stringify(data).includes('IMG_7082.png'));
+ assert(!JSON.stringify(data).includes('calque-dressing-7082.png'));
 });

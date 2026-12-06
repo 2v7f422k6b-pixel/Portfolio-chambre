@@ -15,7 +15,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Coloring Book ♡ — Portfolio</title>
 <style>
-@font-face{font-family:Nana;src:url("../assets/fonts/NanaTraceUI-Regular.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Nana;src:url("../assets/fonts/nanatraceui-regular.woff2") format("woff2");font-display:swap}
 :root{--red:#f20b35;--glow:0 0 10px #f20b354b;--paper:#fff;--blush:#fff7f8}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--red);font:14px Nana,"Courier New",monospace}
@@ -274,7 +274,7 @@ function scan(){
     document.querySelectorAll(selector).forEach((el,i)=>{
       if(registered.has(el))return;
       const svg=kind==="frame"?document.createElement("span"):document.createElementNS(NS,"svg");svg.classList.add("trace-svg");
-      if(kind==="frame"){svg.classList.add("lena-drawn-frame");svg.style.borderImage=`url("../assets/drawn-ui/${el.matches("button")?"cadre_bouton":"cadre_fenetre"}.png") 18 / 10px / 0 stretch`;}
+      if(kind==="frame"){svg.classList.add("lena-drawn-frame");svg.style.borderImage=`url("../assets/drawn-ui/${el.matches("button")?"cadre-bouton":"cadre-fenetre"}.png") 18 / 10px / 0 stretch`;}
       svg.setAttribute("aria-hidden","true");svg.setAttribute("focusable","false");
       const path=document.createElementNS(NS,"path");if(kind!=="frame")svg.appendChild(path);
       el.appendChild(svg);const item={el,svg,path,kind,seed:seed+i*97,w:0,h:0,lastKind:null};

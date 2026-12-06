@@ -172,7 +172,7 @@
       const b=document.createElement("button");b.type="button";b.className="dl-key "+(black?"black":"white");
       b.dataset.midi=midi;b.setAttribute("aria-label",names[pitch]+(Math.floor(midi/12)-1));
       if(illustrated){
-        // Each hand-drawn key has its own measured boundaries in IMG_5026 (1536×922).
+        // Each hand-drawn key has its own measured boundaries in calque-decor-5026 (1536×922).
         // Do not stretch a uniform grid across the keyboard: the original is irregular.
         const whiteEdges=[220,298,374,450,525,601,677,752,828,904,980,1057,1132,1207,1282,1363];
         const blackRects=[[269,308],[360,403],[491,534],[580,625],[668,713],[797,841],[884,927],[1023,1068],[1110,1153],[1199,1240]];

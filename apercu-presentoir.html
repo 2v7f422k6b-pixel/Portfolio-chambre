@@ -42,7 +42,7 @@
   <link rel="stylesheet" href="literary-zones.css?v=20261106-code-cleanup-1">
   <link rel="stylesheet" href="atelier-ui.css?v=2">
   <link rel="stylesheet" href="atelier-feedback.css?v=all-chrome-1">
-  <link rel="preload" href="assets/fonts/NanaTraceUI-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/nanatraceui-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="nana-font.css?v=nana-red-hearts-20261031">
   <link rel="stylesheet" href="handwriting.css?v=1">
   <link rel="stylesheet" href="nana-handwriting.css?v=1">
@@ -944,20 +944,20 @@ html body #welcome .welcome-panel{position:relative!important}
       <div class="welcome-panel">
         
         <div class="welcome-hero">
-          <div class="welcome-title-cloud"><img class="welcome-title-art" src="assets/accueil/titre%20accueil.png" alt="Léna de Firmas — Portfolio"></div>
+          <div class="welcome-title-cloud"><img class="welcome-title-art" src="assets/accueil/titre-accueil.png" alt="Léna de Firmas — Portfolio"></div>
         </div>
-        <h1 id="welcome-heading" class="welcome-mood-heading"><img class="mood-arrow-art" src="assets/accueil/fleche%20gauche.png" alt="" aria-hidden="true"> Pick your adventure <img class="mood-arrow-art" src="assets/accueil/fleche%20droite.png" alt="" aria-hidden="true"></h1>
+        <h1 id="welcome-heading" class="welcome-mood-heading"><img class="mood-arrow-art" src="assets/accueil/fleche-gauche.png" alt="" aria-hidden="true"> Pick your adventure <img class="mood-arrow-art" src="assets/accueil/fleche-droite.png" alt="" aria-hidden="true"></h1>
         <div class="mode-options">
           <button class="mode-tile play-choice" data-mode="play" aria-label="Enter Play Mode">
             
             
-            <img class="welcome-hand-frame" src="assets/accueil/accueil%20jeu.png" alt="" aria-hidden="true">
+            <img class="welcome-hand-frame" src="assets/accueil/accueil-jeu.png" alt="" aria-hidden="true">
             <span class="tile-desc">Explore my universe</span>
           </button>
           <button class="mode-tile work-choice" data-mode="work" aria-label="Enter Work Mode">
             
             
-            <img class="welcome-hand-frame" src="assets/accueil/accueil%20travail.png" alt="" aria-hidden="true">
+            <img class="welcome-hand-frame" src="assets/accueil/accueil-travail.png" alt="" aria-hidden="true">
             <span class="tile-desc">Discover my projects</span>
           </button>
         </div>
@@ -988,10 +988,10 @@ html body #welcome .welcome-panel{position:relative!important}
       <div id="play-viewport" hidden>
         <div id="play-scene">
           <!-- Marseille is a full-scene backdrop, behind the transparent bedroom artwork. -->
-          <img id="marseille-day" class="marseille-backdrop" src="assets/Marseille%20jour.PNG" alt="" aria-hidden="true" decoding="async">
-          <img id="marseille-night" class="marseille-backdrop" src="assets/Marseile%20nuit.PNG" alt="" aria-hidden="true" decoding="async">
-          <img id="room-img" src="assets/chambre%20jour.PNG" alt="An illustrated pink-and-blue bedroom, with a city view, a desk with an iMac, a sleeping cat, a Hello Kitty clock, a teddy bear, an illustrated book, a Tamagotchi and a GABZILLA t-shirt.">
-          <img id="room-night" src="assets/chamrbe%20nuit.PNG" alt="" aria-hidden="true" decoding="async">
+          <img id="marseille-day" class="marseille-backdrop" src="assets/marseille-jour.png" alt="" aria-hidden="true" decoding="async">
+          <img id="marseille-night" class="marseille-backdrop" src="assets/marseile-nuit.png" alt="" aria-hidden="true" decoding="async">
+          <img id="room-img" src="assets/chambre-jour.png" alt="An illustrated pink-and-blue bedroom, with a city view, a desk with an iMac, a sleeping cat, a Hello Kitty clock, a teddy bear, an illustrated book, a Tamagotchi and a GABZILLA t-shirt.">
+          <img id="room-night" src="assets/chamrbe-nuit.png" alt="" aria-hidden="true" decoding="async">
           <!-- Decorative movement restricted to the CENTRAL glass pane, behind every clickable hotspot. -->
           <svg id="window-life" viewBox="0 0 1670 942" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
             <defs>
@@ -1131,7 +1131,7 @@ html body #welcome .welcome-panel{position:relative!important}
           <button type="button" data-open="pages" title="Pages" aria-label="Pages"><span class="dock-app pages dock-drawn"><img class="dock-art" src="assets/portfolio-ux/pages.png" alt="" aria-hidden="true" draggable="false"></span><span class="dock-tooltip">Pages</span></button>
           <button type="button" data-open="music" title="Music" aria-label="Music"><span class="dock-app music dock-drawn"><img class="dock-art" src="assets/portfolio-ux/music.png" alt="" aria-hidden="true" draggable="false"></span><span class="dock-tooltip">Music</span></button>
           <button type="button" data-open="mail" title="Mail" aria-label="Mail"><span class="dock-app mail dock-drawn"><img class="dock-art" src="assets/portfolio-ux/mail.png" alt="" aria-hidden="true" draggable="false"></span><span class="dock-tooltip">Mail</span></button>
-          <button id="dock-shop" type="button" title="Shop" aria-label="Shop" onclick="document.getElementById('nana-shop-bag')?.click()"><span class="dock-app shop dock-drawn"><img class="dock-art" src="assets/dock/IMG_5002.png" alt="" aria-hidden="true" draggable="false"></span><span class="dock-tooltip">Shop</span></button>
+          <button id="dock-shop" type="button" title="Shop" aria-label="Shop" onclick="document.getElementById('nana-shop-bag')?.click()"><span class="dock-app shop dock-drawn"><img class="dock-art" src="assets/dock/dock-art-5002.png" alt="" aria-hidden="true" draggable="false"></span><span class="dock-tooltip">Shop</span></button>
         </nav>
     </main>
     <div id="window-shade" hidden><section id="window" class="mac-window" role="dialog" aria-modal="true" aria-labelledby="window-title"><div class="window-top"><div class="traffic"><button id="window-close" class="dot red" aria-label="Close window" title="Close"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADYAAAA4CAMAAACBkfufAAAACVBMVEX/////AB7/AB8ZwxslAAAAAXRSTlMAQObYZgAAAOFJREFUSMe9lksSwyAMQ5Hvf+hOOwyF1tiSFskqmfjhv5IxHrvgUXDoWJjC4WsdoYeouTtMg+UQ1SPli+bwnw2TX2bTc3lEHXfLo+au1UZVl7gfGncOVShXf808XA5FW+bUH9HUJB5yhHRfSSb0Wh2csIxhrfDmT6IWJ1ITkKl3s/rZKPNTMUE+tyCD1sGdckoyAblt8yYU8Bgua5I/DTQo0mGSDZEgcqHvFBv8YS3VyWsUr8KgCn+wFLstc/qeaE4m2NbHm5tYa+zG728Wv1W7obKL8DZ4Was6M+0NWXv4egGlrgEhiW5GnwAAAABJRU5ErkJggg==" alt="" aria-hidden="true" class="window-close-art"></button><button id="window-minimize" class="dot yellow" aria-label="Minimize window" title="Minimize"></button><button id="window-maximize" class="dot green" aria-label="Expand window" title="Expand"></button></div><div id="window-title">Portfolio</div><span class="window-end" aria-hidden="true"></span></div><div id="window-content" class="window-content"></div></section></div>
@@ -1305,7 +1305,7 @@ html body #welcome .welcome-panel{position:relative!important}
     if (!scene || scene.querySelector('.nana-minilab-day')) return;
     const image = document.createElement('img');
     image.className = 'nana-minilab-day';
-    image.src = 'assets/IMG_5018.png';
+    image.src = 'assets/calque-decor-5018.png';
     image.alt = '';
     image.setAttribute('aria-hidden', 'true');
     image.decoding = 'async';
@@ -1313,7 +1313,7 @@ html body #welcome .welcome-panel{position:relative!important}
     scene.appendChild(image);
     const nightImage = document.createElement('img');
     nightImage.className = 'nana-minilab-night';
-    nightImage.src = 'assets/IMG_5022.png';
+    nightImage.src = 'assets/calque-decor-5022.png';
     nightImage.alt = '';
     nightImage.setAttribute('aria-hidden', 'true');
     nightImage.decoding = 'async';

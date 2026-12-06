@@ -31,8 +31,8 @@ Référence : retours oraux et quatre lots IMG_6116 à IMG_6150. Ce document rem
 - [ ] Variante pour trench de la robe en jean.
 - [ ] Variante pour trench de la robe bleue courte à col montant.
 - [ ] Bas de t-shirt adapté à la taille de la jupe jaune : ourlet/plis redessinés. Un modèle commun d'abord si les coupes sont identiques ; DAMSON est plus long et nécessite une vérification distincte.
-- [ ] Blouse blanche grand col et nœuds : buste, manche gauche, manche droite ; col séparé déjà référencé sous IMG_5998.png, ne pas refaire si cet export convient.
-- [ ] Blouse rose : buste, manche gauche, manche droite ; col IMG_5999.png déjà fourni.
+- [ ] Blouse blanche grand col et nœuds : buste, manche gauche, manche droite ; col séparé déjà référencé sous calque-dressing-5998.png, ne pas refaire si cet export convient.
+- [ ] Blouse rose : buste, manche gauche, manche droite ; col calque-dressing-5999.png déjà fourni.
 - [ ] Trench : corps et chaque manche séparés, sans mains.
 - [ ] Manteau vert : corps et chaque manche séparés, sans mains.
 - [ ] Bob bleu + cheveux visibles, sans visage ni corps.
@@ -117,9 +117,9 @@ Validation : 24 tests ciblés passent ; 71 compositions PNG produites dans Chrom
 Cette section précise le statut après les captures du 11 novembre ; les points ouverts ci-dessous ne sont pas validés par les anciens bilans.
 
 - [x] Pull rose ample : remplacer la manche Miffy par la nouvelle manche IMG_6227.png.
-- [x] Combinaison Miffy : lui réattribuer sa manche IMG_6201.png devant le sac crochet.
+- [x] Combinaison Miffy : lui réattribuer sa manche calque-dressing-6201.png devant le sac crochet.
 - [x] Robe bleue à fleurs : utiliser la manche corrigée IMG_6230.png.
-- [x] Petit trésor du sac coussin : utiliser IMG_6229.png, sans redimensionnement ni décalage propre au charm ; suivre uniquement le déplacement du sac.
+- [x] Petit trésor du sac coussin : utiliser calque-dressing-6229.png, sans redimensionnement ni décalage propre au charm ; suivre uniquement le déplacement du sac.
 - [x] Garder séparés Petit trésor du sac crochet et Petit trésor du sac coussin.
 - [x] Empêcher les morceaux de vêtements inférieurs de passer devant les manteaux au niveau du bras et de former des rectangles.
 - [x] Respecter les bretelles et volants des robes rose à pois, vichy rose, jean boutonnée et à carreaux roses et mauves lors du passage du bras devant le sac.
@@ -136,7 +136,7 @@ Cette section précise le statut après les captures du 11 novembre ; les points
 
 À retrouver avant de demander un nouveau dessin :
 
-- [x] Manche séparée de la robe mauve à rayures : IMG_6231.png intégrée.
+- [x] Manche séparée de la robe mauve à rayures : planche-coloriage-6231.png intégrée.
 
 Les autres dessins déjà fournis restent conservés. Les corrections des T-shirts sur la jupe jaune sont indépendantes de ces nouvelles manches. Les anciens points non cochés restent ouverts.
 

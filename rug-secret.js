@@ -112,8 +112,8 @@
   // Drawn in the scene's 1670×942 coordinate system so it follows the rug
   // at every viewport size. The four crooked legs on each side wiggle as it runs.
   const spider=make('g',{class:'rug-spider-run'});
-  spider.appendChild(make('image',{class:'rug-spider-day',href:'assets/drawn-ui/araignee_jour.png',x:-16,y:-14,width:32,height:28}));
-  spider.appendChild(make('image',{class:'rug-spider-night',href:'assets/drawn-ui/araignee_nuit.png',x:-16,y:-14,width:32,height:28}));
+  spider.appendChild(make('image',{class:'rug-spider-day',href:'assets/drawn-ui/araignee-jour.png',x:-16,y:-14,width:32,height:28}));
+  spider.appendChild(make('image',{class:'rug-spider-night',href:'assets/drawn-ui/araignee-nuit.png',x:-16,y:-14,width:32,height:28}));
   // Clip only the spider (not the rug fold) at the room's lower edge,
   // so it vanishes naturally as it scuttles off the left edge along the floor.
   const spiderClip=make('clipPath',{id:'nana-rug-spider-clip',clipPathUnits:'userSpaceOnUse'});

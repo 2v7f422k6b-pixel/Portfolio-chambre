@@ -19,9 +19,9 @@ test('real renderer chooses bare, gloved and normal hands as gloves/scepter are 
  for(const [gloves,scepter] of [[false,false],[true,false],[false,true],[true,true],[false,true],[true,true],[true,false]]){
   slots.gloves=gloves?'accessory-sakura-gloves':null;slots.handObject=scepter?'held-sakura-scepter':null;
   const entries=layers(),grip=entries.filter(e=>/^held-/.test(e.role||''));
-  assert.equal(entries.find(e=>e.body).src,scepter?'assets/dressing-lena/IMG_6650.png':data.base);
+  assert.equal(entries.find(e=>e.body).src,scepter?'assets/dressing-lena/calque-dressing-6650.png':data.base);
   assert.equal(grip.length,scepter?3:0);
-  if(scepter){assert.equal(grip.find(e=>e.role==='held-wrist').src,'assets/dressing-lena/IMG_'+(gloves?7061:7059)+'.png');assert.equal(grip.find(e=>e.role==='held-fingers').src,'assets/dressing-lena/IMG_'+(gloves?7063:7064)+'.png');assert(grip[0].z<grip[1].z&&grip[1].z<grip[2].z);}
+  if(scepter){assert.equal(grip.find(e=>e.role==='held-wrist').src,'assets/dressing-lena/'+(gloves?'held-sakura-scepter-accessory-sakura-gloves-wrist-7061':'held-sakura-scepter-wrist-7059')+'.png');assert.equal(grip.find(e=>e.role==='held-fingers').src,'assets/dressing-lena/'+(gloves?'held-sakura-scepter-accessory-sakura-gloves-fingers-7063':'held-sakura-scepter-fingers-7064')+'.png');assert(grip[0].z<grip[1].z&&grip[1].z<grip[2].z);}
   assert.equal(entries.some(e=>e.id==='accessory-sakura-gloves'),gloves);
   assert(entries.find(e=>e.id==='accessory-sakura-wings').z<entries.find(e=>e.body).z);
   assert(entries.find(e=>e.id==='jewelry-sakura-bow').z>entries.find(e=>e.id==='dress-sakura-main').z);

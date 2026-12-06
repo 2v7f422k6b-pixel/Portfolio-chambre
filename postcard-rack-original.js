@@ -4,7 +4,7 @@
 const rack=document.getElementById('postcard-shop-preview');
 if(!rack)return;
 // Rear structure first; front retaining bars last.
-const sources=['assets/IMG_5108.png','assets/IMG_5109.png'];
+const sources=['assets/calque-decor-5108.png','assets/calque-decor-5109.png'];
 Promise.all(sources.map(src=>new Promise((resolve,reject)=>{const img=new Image();img.onload=resolve;img.onerror=reject;img.src=src;}))).then(()=>{
 const NS='http://www.w3.org/2000/svg';
 const svg=document.createElementNS(NS,'svg');

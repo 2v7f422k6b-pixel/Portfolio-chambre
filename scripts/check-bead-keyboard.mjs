@@ -28,7 +28,7 @@ test('all letters and digits use centered original PNGs without a font dependenc
  const p=setup();
  for(const letter of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'){
   const html=p.api.bead('letter',letter,0);
-  assert.ok(html.includes('assets/drawn-ui/lettre_'+letter+'.png'));
+  assert.ok(html.includes('assets/drawn-ui/lettre-'+letter.toLowerCase()+'.png'));
   assert.ok(html.includes('x="-11" y="-12" width="22" height="24"'));
   assert.ok(html.includes('preserveAspectRatio="xMidYMid meet"'));
   assert.ok(!html.includes('<text'));

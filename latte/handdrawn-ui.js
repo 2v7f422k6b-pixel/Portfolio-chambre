@@ -71,7 +71,7 @@
       return;
     }
     const svg=kind==='frame'?document.createElement('span'):document.createElementNS(NS,'svg');
-    if(kind==='frame'){svg.classList.add('lena-drawn-frame');svg.style.borderImage=`url("../assets/drawn-ui/${el.matches('button')?'cadre_bouton':'cadre_fenetre'}.png") 18 / 10px / 0 stretch`;}
+    if(kind==='frame'){svg.classList.add('lena-drawn-frame');svg.style.borderImage=`url("../assets/drawn-ui/${el.matches('button')?'cadre-bouton':'cadre-fenetre'}.png") 18 / 10px / 0 stretch`;}
     svg.classList.add('latte-trace-svg');
     svg.setAttribute('aria-hidden','true');
     svg.setAttribute('focusable','false');

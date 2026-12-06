@@ -99,7 +99,7 @@ html[data-theme=night] #nana-journal .nj-locked>img,html[data-theme=night] #nana
    Never scale/reposition the individual illustration layers. */
 #nana-journal .nj-cover{
  left:25%;width:50%;top:60px;bottom:26px;
- background:url("assets/diary/IMG_6945.png") center/contain no-repeat;
+ background:url("assets/diary/carnet-6945.png") center/contain no-repeat;
  border:0;border-radius:0;box-shadow:none;color:transparent;
 }
 #nana-journal .nj-cover-grain,#nana-journal .nj-cover-elastic,
@@ -119,11 +119,11 @@ html[data-theme=night] #nana-journal .nj-locked>img,html[data-theme=night] #nana
 #nana-journal .nj-main{
  position:absolute;inset:0;display:block;overflow:visible;
  background-image:
- url("assets/diary/IMG_6944.png"),
- url("assets/diary/IMG_6943.png"),
- url("assets/diary/IMG_6942.png"),
- url("assets/diary/IMG_6941.png"),
- url("assets/diary/IMG_6940.png");
+ url("assets/diary/carnet-6944.png"),
+ url("assets/diary/carnet-6943.png"),
+ url("assets/diary/carnet-6942.png"),
+ url("assets/diary/carnet-6941.png"),
+ url("assets/diary/carnet-6940.png");
  background-size:100% 100%;
  background-position:center;
  background-repeat:no-repeat;
@@ -223,18 +223,18 @@ html[data-theme=night] #nana-journal .nj-locked>img,html[data-theme=night] #nana
 }
 
 /* Keep three pieces of the drawn bookmark layer between the cover and paper. */
-#nana-journal .nj-main {background-image:url("assets/diary/IMG_6940.png")}
+#nana-journal .nj-main {background-image:url("assets/diary/carnet-6940.png")}
 #nana-journal .nj-main::before,#nana-journal .nj-main::after {
   content:"";display:block;position:absolute;inset:0;width:100%;height:100%;
   pointer-events:none;background-position:center;background-size:100% 100%;background-repeat:no-repeat;
 }
 #nana-journal .nj-main::before {
-  background-image:url("assets/diary/IMG_6941.png");
+  background-image:url("assets/diary/carnet-6941.png");
   --bookmarks:linear-gradient(to right,transparent 62.3%,#000 62.3%);
   -webkit-mask-image:var(--bookmarks);mask-image:var(--bookmarks);
 }
 #nana-journal .nj-main::after {
-  background-image:url("assets/diary/IMG_6944.png"),url("assets/diary/IMG_6943.png"),url("assets/diary/IMG_6942.png");
+  background-image:url("assets/diary/carnet-6944.png"),url("assets/diary/carnet-6943.png"),url("assets/diary/carnet-6942.png");
 }
 #nana-journal .nj-content {z-index:1}
 #nana-journal .nj-tabs button:nth-child(1){left:66.15%}
@@ -255,13 +255,13 @@ html[data-theme=night] #nana-journal .nj-locked>img,html[data-theme=night] #nana
 /* Use the original paper silhouettes as two blank sheets for reading. */
 #nana-journal .nj-main::after {
   background:white;
-  -webkit-mask:url("assets/diary/IMG_6943.png") center / 100% 100% no-repeat,
-               url("assets/diary/IMG_6942.png") center / 100% 100% no-repeat;
-  mask:url("assets/diary/IMG_6943.png") center / 100% 100% no-repeat,
-       url("assets/diary/IMG_6942.png") center / 100% 100% no-repeat;
+  -webkit-mask:url("assets/diary/carnet-6943.png") center / 100% 100% no-repeat,
+               url("assets/diary/carnet-6942.png") center / 100% 100% no-repeat;
+  mask:url("assets/diary/carnet-6943.png") center / 100% 100% no-repeat,
+       url("assets/diary/carnet-6942.png") center / 100% 100% no-repeat;
 }
 #nana-journal .nj-content {
-  background:url("assets/diary/IMG_6944.png") center / 100% 100% no-repeat;
+  background:url("assets/diary/carnet-6944.png") center / 100% 100% no-repeat;
 }
 
 #nana-journal .nj-leaf-inner {color:#55323d}

@@ -47,7 +47,7 @@
   badgeStyle.textContent = `
     @font-face {
       font-family: "Nana Finale";
-      src: url("assets/fonts/NanaTraceUI-Regular.woff2") format("woff2");
+      src: url("assets/fonts/nanatraceui-regular.woff2") format("woff2");
       font-display: swap;
     }
     dialog.nana-finale-dialog {
@@ -106,7 +106,7 @@
       const img = document.createElementNS(ns, 'image');
       img.setAttribute('width', '3072');
       img.setAttribute('height', '1732');
-      img.setAttribute('href', 'assets/room-redraw/IMG_' + id + '.png');
+      img.setAttribute('href', 'assets/room-redraw/nana-finale-' + id + '.png');
       if ([8324, 8325, 8326, 8327].includes(id)) img.setAttribute('filter', 'url(#nana-finale-face-ink)');
       if (id === 8318) img.classList.add('nana-niki-breath');
       layers.set(id, img);
@@ -449,6 +449,6 @@
   }
   if (preview) {
     pose(8315);
-    document.getElementById('replay-finale').onclick = () => arrive({id:'spare-key',image:{src:'assets/room-redraw/IMG_8239.png',box:[1283,344,545,559],width:3072,height:1732}});
+    document.getElementById('replay-finale').onclick = () => arrive({id:'spare-key',image:{src:'assets/room-redraw/badge-8239.png',box:[1283,344,545,559],width:3072,height:1732}});
   }
 })();

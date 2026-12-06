@@ -34,7 +34,7 @@
       if(!transparent(style.backgroundColor)){ctx.fillStyle=style.backgroundColor;ctx.fillRect(r.x,r.y,r.w,r.h);}
       if(el.matches('.card-energy')){
         ctx.fillStyle='#fff4e8';ctx.fillRect(r.x+2,r.y+2,r.w-4,r.h-4);
-        const frame=await loadImage('assets/drawn-ui/cadre_bouton.png');
+        const frame=await loadImage('assets/drawn-ui/cadre-bouton.png');
         ctx.drawImage(frame,r.x,r.y,r.w,r.h);
       }
       if(el instanceof SVGElement){

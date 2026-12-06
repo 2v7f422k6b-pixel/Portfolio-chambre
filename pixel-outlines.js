@@ -6,30 +6,30 @@
   if (!scene || !svg || !hover) return;
   // The redrawn room hides the legacy outline overlay and has its own SVG hit areas.
   if (window.NanaRoomV2) return;
-  const files = ['IMAC.PNG','TSHIRT GABZILLA.PNG','MARSHALL.PNG','CDS.PNG','IPHONE.PNG','TAMAGOTCHI.PNG','MUG LATTE.PNG','TALE.PNG','RILAKKUMA.PNG','GUITARE.PNG','RING LIGHT.PNG','CAT.PNG','INSTAX.PNG','VASE.PNG','STARS LAMP.PNG','JELLY LAMP.PNG','CRAYONS 2.PNG','CRAYONS 3.PNG','BOOKS 1.PNG','BOOKS 2.PNG','BOOKS 3.PNG','OFFICE LAMP.PNG','IPAD.PNG','RUG.PNG','MIFFY.PNG','BAMBI LAMP.PNG','SONNY ANGEL.PNG','BRETZEL.PNG'];
+  const files = ['imac.png','tshirt-gabzilla.png','marshall.png','cds.png','iphone.png','tamagotchi.png','mug-latte.png','tale.png','rilakkuma.png','guitare.png','ring-light.png','cat.png','instax.png','vase.png','stars-lamp.png','jelly-lamp.png','crayons-2.png','crayons-3.png','books-1.png','books-2.png','books-3.png','office-lamp.png','ipad.png','rug.png','miffy.png','bambi-lamp.png','sonny-angel.png','bretzel.png'];
   // These source tracings have wider interruptions where objects overlap.
   // Close the mask only; the visible edge still follows the supplied drawing.
-  const gapRadii = {'BAMBI LAMP.PNG': 6, 'INSTAX.PNG': 12, 'GUITARE.PNG': 20,
-    'CRAYONS 3.PNG': 12, 'BOOKS 1.PNG': 8, 'BOOKS 2.PNG': 8, 'BOOKS 3.PNG': 8};
+  const gapRadii = {'bambi-lamp.png': 6, 'instax.png': 12, 'guitare.png': 20,
+    'crayons-3.png': 12, 'books-1.png': 8, 'books-2.png': 8, 'books-3.png': 8};
   // Contact lines follow the three sloping shelf tops in the 1670 × 942 drawing.
   // Only visual feedback is cropped; artwork and interactive masks stay intact.
   const shelfTops = [[0, 76.5, 338, 167.2], [0, 238.5, 338, 287.7], [0, 387.5, 338, 406.2]];
   const shelfFor = new Map([
-    ...['BOOKS 3.PNG', 'BRETZEL.PNG', 'MIFFY.PNG', 'INSTAX.PNG'].map(file => [file, 0]),
-    ...['BOOKS 2.PNG', 'BAMBI LAMP.PNG', 'MARSHALL.PNG', 'CDS.PNG'].map(file => [file, 1]),
-    ...['BOOKS 1.PNG', 'SONNY ANGEL.PNG', 'JELLY LAMP.PNG'].map(file => [file, 2])
+    ...['books-3.png', 'bretzel.png', 'miffy.png', 'instax.png'].map(file => [file, 0]),
+    ...['books-2.png', 'bambi-lamp.png', 'marshall.png', 'cds.png'].map(file => [file, 1]),
+    ...['books-1.png', 'sonny-angel.png', 'jelly-lamp.png'].map(file => [file, 2])
   ]);
   // Both Happy Berry exports share exactly the same silhouette and registration.
-  files.push('IMG_7121.png');
-  files.push('IMG_7126.png');
-  files.push('IMG_7131.png');
+  files.push('happy-berry-7121.png');
+  files.push('happy-berry-7126.png');
+  files.push('happy-berry-7131.png');
   const layers = new Map();
   const extra = [];
   let pointer = null, client = null, target = null, queued = false;
   const independent = '#room-gachapon,#nana-shop-bag,#nana-wall-mirror,#nana-wall-lamp,#nana-fortune-cookie,polygon[data-type="poster"]';
   let maskedGuitar = null;
   function updateOcclusion(night) {
-    const guitar = layers.get('GUITARE.PNG');
+    const guitar = layers.get('guitare.png');
     const bag = extra.find(item => item.bag && item.night === night)?.layer;
     if (!guitar || !bag || maskedGuitar === bag) return;
     hover.occlude(guitar.outline, hover.element('image', {

@@ -60,7 +60,7 @@
     const sceneRoot = scene.closest('#play-viewport');
     sceneRoot.classList.add('v2-baked-test');
     for (const image of scene.querySelectorAll('#paprika-butterfly .butterfly-night')) {
-      const file = image.dataset.resourceSrc.match(/IMG_(\d+)\.png$/);
+      const file = image.dataset.resourceSrc.match(/paprika-papillon-(\d+)\.png$/);
       if (!file) continue;
       const url = pieces + 'paprika-' + file[1] + '.webp';
       if (window.NanaResources) window.NanaResources.setSource(image,url,{theme:'night'});
@@ -157,7 +157,7 @@
   const gumArt = document.createElementNS(svg.namespaceURI, 'image');
   gumArt.setAttribute('width', '3072');
   gumArt.setAttribute('height', '1732');
-  const gumFiles = ['IMG_8435.png', 'IMG_8436.png', 'IMG_8437.png', 'IMG_8438.png'];
+  const gumFiles = ['chewing-gum-rose-8435.png', 'chewing-gum-rose-8436.png', 'chewing-gum-rose-8437.png', 'chewing-gum-rose-8438.png'];
   const gumFrames = Promise.all(gumFiles.map(loadImage)).catch(() => null);
   const showGumFrame = index => gumArt.setAttribute('href', folder + gumFiles[index]);
   showGumFrame(0);
@@ -542,7 +542,7 @@
     const dialog = document.createElement('dialog');
     dialog.className = 'gacha-reveal';
     dialog.setAttribute('aria-label', english ? 'Capsule' : 'Capsule du gachapon');
-    dialog.innerHTML = `<button class="gacha-dismiss" type="button"><img src="assets/portfolio-ux/IMG_5035.png" alt=""></button>
+    dialog.innerHTML = `<button class="gacha-dismiss" type="button"><img src="assets/portfolio-ux/bouton-fermer-5035.png" alt=""></button>
       <p class="gacha-title" hidden></p>
       <button class="gacha-stage" type="button">
         <span class="gacha-closed"><img class="gacha-whole" alt=""></span><img class="gacha-half" alt="">
@@ -1500,7 +1500,7 @@
     dialog.setAttribute('aria-label', 'Nana — Émile Zola');
     const closeLabel = document.documentElement.lang.startsWith('en') ? 'Close' : 'Refermer';
     dialog.innerHTML = `<div class="zola-on-shelf" aria-hidden="true"><div class="zola-leaf"></div></div>
-      <div id="zola-reading" class="nn-paper nn-frame"><button type="button" class="nn-close nn-frame" aria-label="${closeLabel}"><img src="assets/portfolio-ux/IMG_5035.png" alt=""></button>
+      <div id="zola-reading" class="nn-paper nn-frame"><button type="button" class="nn-close nn-frame" aria-label="${closeLabel}"><img src="assets/portfolio-ux/bouton-fermer-5035.png" alt=""></button>
       <p lang="fr">« […] un tapage de voix montait, dans lequel le nom de Nana sonnait avec la vivacité chantante de deux syllabes. »</p></div>
       <div class="zola-hinge" aria-hidden="true"><div class="zola-cover"><div class="zola-front"></div><div class="zola-back"></div></div></div>`;
     document.body.append(dialog);

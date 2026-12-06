@@ -2,16 +2,16 @@
 (function () {
   'use strict';
   const MOTION = [
-    { title: 'Animation 01', file: 'AB57AC59-AEA5-4DC9-8FB5-69E49036D06F.mov' },
-    { title: 'Dream 1', file: 'dream-1_FYODQUKb.mp4' },
-    { title: 'Dream 2', file: 'Dream 2.mov' },
-    { title: 'Dream 5', file: 'Dream 5.mov' },
+    { title: 'Animation 01', file: 'ab57ac59-aea5-4dc9-8fb5-69e49036d06f.mov' },
+    { title: 'Dream 1', file: 'dream-1-fyodqukb.mp4' },
+    { title: 'Dream 2', file: 'dream-2.mov' },
+    { title: 'Dream 5', file: 'dream-5.mov' },
     { title: 'Dream 4', file: 'Dream 4.mp4' },
     { title: 'Animation 06', file: 'v1anim.mov' },
     { title: 'Animation 07', file: 'F10FF10A-6F3F-45C6-9A38-7CA6B4BD1DA0.mp4' },
-    { title: 'Animation 08', file: 'F10FF10A-6F3F-45C6-9A38-7CA6B4BD1DA0(1).mov' },
-    { title: 'Cœur nomade', file: 'coeur_nomade_animation.mov' },
-    { title: 'Bird', file: 'bird_animation.mov' }
+    { title: 'Animation 08', file: 'f10ff10a-6f3f-45c6-9a38-7ca6b4bd1da0-1.mov' },
+    { title: 'Cœur nomade', file: 'coeur-nomade-animation.mov' },
+    { title: 'Bird', file: 'bird-animation.mov' }
   ];
   const videoURL = file => 'assets/motion/' + encodeURIComponent(file);
   const byId = id => document.getElementById(id);

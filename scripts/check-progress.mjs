@@ -306,10 +306,10 @@ test('Sonny and supplied hat hair use the tattooed bald body while the bear swea
   slots.jackets=jacket;
   const bodies=layers().filter(x=>x.z===1||x.z===13);
   assert.equal(bodies.length,jacket?2:1);
-  assert.ok(bodies.every(x=>x.src==='assets/dressing-lena/corrections/Illustration_sans_titre-35.png'));
+  assert.ok(bodies.every(x=>x.src==='assets/dressing-lena/corrections/ajustement-dressing-35.png'));
   assert.equal(bodies[0].clip,undefined);
  }
- for(const hat of ['head-bucket-blue','head-bucket-beige','head-george-sand']){slots.hat=hat;assert.ok(layers().filter(x=>x.z===1||x.z===13).every(x=>x.src.endsWith('Illustration_sans_titre-35.png')));}
+ for(const hat of ['head-bucket-blue','head-bucket-beige','head-george-sand']){slots.hat=hat;assert.ok(layers().filter(x=>x.z===1||x.z===13).every(x=>x.src.endsWith('ajustement-dressing-35.png')));}
  slots.hat=null;slots.sweater='top-bear';slots.jackets='jacket-purple';
  assert.ok(layers().filter(x=>x.z===1||x.z===13).every(x=>x.src===assets.base));
  assert.ok(layers().some(x=>x.id==='top-bear'&&x.hood&&x.z>13));
@@ -319,12 +319,12 @@ test('Sonny and supplied hat hair use the tattooed bald body while the bear swea
   assert.ok(layers().filter(x=>x.z===1||x.z===13).every(x=>x.src===assets.base));
  }
  slots.hat='head-pink-hood';slots.jackets=null;
- assert.equal(layers().find(x=>x.body).src,'assets/dressing-lena/corrections/Illustration_sans_titre-35.png');
+ assert.equal(layers().find(x=>x.body).src,'assets/dressing-lena/corrections/ajustement-dressing-35.png');
  slots.handObject='held-vivienne';
- assert.equal(layers().find(x=>x.body).src,'assets/dressing-lena/IMG_6652.png');
+ assert.equal(layers().find(x=>x.body).src,'assets/dressing-lena/calque-dressing-6652.png');
  assert.equal(layers().filter(x=>/^held-/.test(x.role||'')).length,3);
  slots.hat=null;
- assert.equal(layers().find(x=>x.body).src,'assets/dressing-lena/IMG_6650.png');
+ assert.equal(layers().find(x=>x.body).src,'assets/dressing-lena/calque-dressing-6650.png');
  slots.handObject=null;slots.glasses='head-pink-glasses';slots.bracelets='jewelry-dj-bracelets';
  for(const hat of ['head-pink-hood','head-band-pink','head-band-blue','head-clown-wig','head-cap']){
   slots.hat=hat;const entries=layers();

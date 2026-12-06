@@ -75,8 +75,8 @@ test('pink hood hides hair and excludes clips, headphones and headlamp in either
 test('beige underlayer combines with sweaters and Vivienne bag replaces same-hand objects',()=>{
  const s={makeup:new Set()};for(const id of ['top-beige-turtleneck','top-pullover','held-book','held-vivienne'])rules.choose(s,id,data.items);
  assert.equal(s.tops,'top-beige-turtleneck');assert.equal(s.sweater,'top-pullover');assert.equal(s.handObject,'held-vivienne');
- assert.equal(data.sprites['held-vivienne'],'assets/dressing-lena/IMG_6745.png');
- assert.equal(data.fitted['shoes-blue-heels'],'assets/dressing-lena/IMG_6740.png');
+ assert.equal(data.sprites['held-vivienne'],'assets/dressing-lena/held-vivienne-6745.png');
+ assert.equal(data.fitted['shoes-blue-heels'],'assets/dressing-lena/shoes-blue-heels-6740.png');
 });
 test('base tights, lace overlay and socks can coexist',()=>{
  const s={makeup:new Set()};for(const id of ['hosiery-red','hosiery-blue-lace','shoes-pink-lace'])rules.choose(s,id,data.items);

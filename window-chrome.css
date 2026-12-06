@@ -1,5 +1,5 @@
 /* The same compact header on portfolio windows, games and secondary dialogs. */
-@font-face{font-family:NanaWindow;src:url('assets/fonts/NanaTraceUI-Regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:NanaWindow;src:url('assets/fonts/nanatraceui-regular.woff2') format('woff2');font-display:swap}
 :root{--nana-titlebar-height:46px}
 html body :is(#window,#special-window,#nana-dreamlab-window,#coloring-overlay,#nana-admin-dialog,#nana-discovery-dialog,#work-break-nudge,.mv-lightbox,#viewer,#player) .nana-window-bar{
   box-sizing:border-box!important;position:relative!important;inset:auto!important;

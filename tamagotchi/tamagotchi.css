@@ -1,4 +1,4 @@
-@font-face{font-family:'Pixelify Sans';src:url('../assets/fonts/PixelifySans-Regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Pixelify Sans';src:url('../assets/fonts/pixelifysans-regular.ttf') format('truetype');font-style:normal;font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;background:transparent;color-scheme:light}
 body{display:grid;place-items:center;overflow:hidden}
@@ -15,7 +15,7 @@ body{display:grid;place-items:center;overflow:hidden}
 .actions button:hover,.actions button:active{color:white}
 button:focus-visible{outline:2px solid #ff001e;outline-offset:-2px}
 #notice{position:absolute;left:20%;width:60%;bottom:18%;text-align:center;font:500 clamp(7px,1.5cqw,18px)/1.1 system-ui,sans-serif;pointer-events:none}
-.close{position:absolute;right:0;top:0;width:9%;min-width:32px;aspect-ratio:1;padding:0;border:0;background:transparent url('../assets/portfolio-ux/IMG_5035.png') center/contain no-repeat;cursor:pointer;touch-action:manipulation;z-index:2}
+.close{position:absolute;right:0;top:0;width:9%;min-width:32px;aspect-ratio:1;padding:0;border:0;background:transparent url('../assets/portfolio-ux/bouton-fermer-5035.png') center/contain no-repeat;cursor:pointer;touch-action:manipulation;z-index:2}
 
 /* The new transparent pixel layers retain their original shared 128px grid. */
 .screen{left:26.75%;top:38.92%;width:47.11%;height:35.91%;z-index:2;background:transparent;border-radius:0;overflow:visible}

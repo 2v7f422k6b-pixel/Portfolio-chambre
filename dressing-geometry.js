@@ -6,7 +6,7 @@ const openOuters=new Set(['jacket-green-bolero','jacket-blue-open','jacket-leopa
 const shoulderBags=new Set(['bag-crochet','bag-star-purple','bag-blue-floral']);
 const sleeveless=new Set(['dress-mononoke','top-mononoke-tabard','dress-gokinjo','top-ganni-knit','vest-george-sand','jacket-floral','dress-denim','suit-paint']);
 const sleeveEnd={ 'top-bear':1640,'jacket-blue':1510,'top-pullover':1590,'top-lime':1590,'top-pajama':1590,'top-pajama-blue':1590,'top-pajama-leopard':1590,'top-yellow':900,'top-white':900,'top-pink':800,'top-dj':800,'top-clown':1120,'top-gabzilla':1060,'top-plantasia':1060,'top-pink-floyd':1060,'top-damson':1140,'top-peter-pan':1570,'top-bow-blouse-tucked':1580,'top-george-sand':1590,'top-inspector':1590,'top-sparkle-pink':1620,'top-sparkle-charcoal':1620,'dress-celestial':1480,'jacket-leopard-open':1600,'jacket-pink-long':1600,'dress-floral':1600,'dress-striped':1620};
-const artistSleeves={"dress-striped":"assets/dressing-lena/IMG_6231.png","top-pink-floyd":"assets/dressing-lena/IMG_6237.png","top-gabzilla":"assets/dressing-lena/IMG_6238.png","top-plantasia":"assets/dressing-lena/IMG_6238.png","top-damson":"assets/dressing-lena/IMG_6239.png","top-sparkle-pink":"assets/dressing-lena/IMG_6182.png","jacket-inspector":"assets/dressing-lena/IMG_6183.png","top-sparkle-charcoal":"assets/dressing-lena/IMG_6184.png","jacket-green":"assets/dressing-lena/IMG_6185.png","jacket-george-sand":"assets/dressing-lena/IMG_6186.png","jacket-purple":"assets/dressing-lena/IMG_6187.png","top-george-sand":"assets/dressing-lena/IMG_6188.png","top-inspector":"assets/dressing-lena/IMG_6189.png","top-bow-knit":"assets/dressing-lena/IMG_6190.png","top-pajama-leopard":"assets/dressing-lena/IMG_6191.png","jacket-cardigan":"assets/dressing-lena/IMG_6192.png","dress-floral":"assets/dressing-lena/IMG_6230.png","jacket-fleece":"assets/dressing-lena/IMG_6194.png","top-lime":"assets/dressing-lena/IMG_6195.png","top-pajama":"assets/dressing-lena/IMG_6196.png","jacket-striped-knit":"assets/dressing-lena/IMG_6197.png","top-peter-pan":"assets/dressing-lena/IMG_6198.png","top-bow-blouse-tucked":"assets/dressing-lena/IMG_6199.png","jacket-yukata":"assets/dressing-lena/IMG_6200.png","suit-miffy":"assets/dressing-lena/IMG_6201.png","top-pullover":"assets/dressing-lena/IMG_6227.png","jacket-blue":"assets/dressing-lena/IMG_6202.png","top-bear":"assets/dressing-lena/IMG_6203.png","jacket-badges":"assets/dressing-lena/IMG_6204.png","jacket-ganni-knit":"assets/dressing-lena/IMG_6205.png","top-pajama-blue":"assets/dressing-lena/IMG_6206.png"};
+const artistSleeves={"dress-striped":"assets/dressing-lena/planche-coloriage-6231.png","top-pink-floyd":"assets/dressing-lena/calque-dressing-6237.png","top-gabzilla":"assets/dressing-lena/calque-dressing-6238.png","top-plantasia":"assets/dressing-lena/calque-dressing-6238.png","top-damson":"assets/dressing-lena/calque-dressing-6239.png","top-sparkle-pink":"assets/dressing-lena/calque-dressing-6182.png","jacket-inspector":"assets/dressing-lena/calque-dressing-6183.png","top-sparkle-charcoal":"assets/dressing-lena/calque-dressing-6184.png","jacket-green":"assets/dressing-lena/calque-dressing-6185.png","jacket-george-sand":"assets/dressing-lena/calque-dressing-6186.png","jacket-purple":"assets/dressing-lena/calque-dressing-6187.png","top-george-sand":"assets/dressing-lena/calque-dressing-6188.png","top-inspector":"assets/dressing-lena/calque-dressing-6189.png","top-bow-knit":"assets/dressing-lena/calque-dressing-6190.png","top-pajama-leopard":"assets/dressing-lena/calque-dressing-6191.png","jacket-cardigan":"assets/dressing-lena/calque-dressing-6192.png","dress-floral":"assets/dressing-lena/calque-dressing-6230.png","jacket-fleece":"assets/dressing-lena/calque-dressing-6194.png","top-lime":"assets/dressing-lena/calque-dressing-6195.png","top-pajama":"assets/dressing-lena/calque-dressing-6196.png","jacket-striped-knit":"assets/dressing-lena/calque-dressing-6197.png","top-peter-pan":"assets/dressing-lena/calque-dressing-6198.png","top-bow-blouse-tucked":"assets/dressing-lena/calque-dressing-6199.png","jacket-yukata":"assets/dressing-lena/calque-dressing-6200.png","suit-miffy":"assets/dressing-lena/calque-dressing-6201.png","top-pullover":"assets/dressing-lena/calque-dressing-6227.png","jacket-blue":"assets/dressing-lena/calque-dressing-6202.png","top-bear":"assets/dressing-lena/calque-dressing-6203.png","jacket-badges":"assets/dressing-lena/calque-dressing-6204.png","jacket-ganni-knit":"assets/dressing-lena/calque-dressing-6205.png","top-pajama-blue":"assets/dressing-lena/calque-dressing-6206.png"};
 function canvas(){const c=document.createElement('canvas');c.width=CW;c.height=CH;return c}
 function create({source,changed}){
  const images=new Map(),profiles=new Map(),frames=new Map(),shoulders=new Map();let queued=false,lastSources="";
@@ -25,7 +25,7 @@ function create({source,changed}){
  // Sample actual opacity at the strap contact, not the row's bounding box.
  // A sustained run rejects isolated drawing specks and detached outlines.
  function shoulder(s,x,fallback){
-  const paths=[['assets/dressing-lena/IMG_5722.png',320],...garmentSlots.map(k=>s[k]).filter(Boolean).map(id=>[source(id),id==='top-bear'?380:320])];
+  const paths=[['assets/dressing-lena/mannequin-sans-cheveux-5722.png',320],...garmentSlots.map(k=>s[k]).filter(Boolean).map(id=>[source(id),id==='top-bear'?380:320])];
   const column=Math.round(x/S);let edge=null;
   // The bear hood rises above the load-bearing shoulder; exclude the hood.
   for(const [src,start] of paths){const r=image(src);if(!r.loaded)continue;
@@ -80,7 +80,7 @@ function create({source,changed}){
    }return c;});
  }
  function underVest(id,outer){const r=get(id),o=get(outer),p=profile(outer);
-  const collar=id==='top-peter-pan'?image('assets/dressing-lena/IMG_5999.png'):null;
+  const collar=id==='top-peter-pan'?image('assets/dressing-lena/calque-dressing-5999.png'):null;
   if(!r.loaded||!o.loaded||!p||(collar&&!collar.loaded))return null;
   return remember('vest:'+id+':'+outer,()=>{const c=canvas(),ctx=c.getContext('2d');ctx.drawImage(r.im,0,0,CW,CH);
    // Remove only the collar supplied separately, without changing the blouse.
@@ -92,15 +92,15 @@ function create({source,changed}){
    return c;});
  }
  const bareDresses=new Set(['dress-sakura-main','dress-blue','dress-polka','dress-gingham','dress-denim','dress-pink-check','dress-pink-bustier','dress-shining','dress-pink-satin']);
- function hands(s,entries,forearm=false,replacement=null){const src=replacement||(s.gloves?source(s.gloves):'assets/dressing-lena/IMG_5495.png'),r=image(src);
+ function hands(s,entries,forearm=false,replacement=null){const src=replacement||(s.gloves?source(s.gloves):'assets/dressing-lena/mains-mannequin-5495.png'),r=image(src);
   const ids=garmentSlots.map(k=>s[k]).filter(id=>id&&(forearm||(!sleeveless.has(id)&&!bareDresses.has(id))));
-  if(!r.loaded||(s.handObject&&!image('assets/dressing-lena/IMG_6651.png').loaded)||ids.some(id=>!get(id).loaded))return null;
+  if(!r.loaded||(s.handObject&&!image('assets/dressing-lena/calque-dressing-6651.png').loaded)||ids.some(id=>!get(id).loaded))return null;
   return remember('arms:'+src+':'+forearm+':'+(s.handObject||'')+':'+ids.join(','),()=>{const c=canvas(),ctx=c.getContext('2d');
    // Short Sakura gloves cover the hands only: retain the original forearms in front of wide skirts.
    const shortGloves=s.gloves==='accessory-sakura-gloves'&&!replacement;
-   if(shortGloves)ctx.drawImage(image('assets/dressing-lena/IMG_5495.png').im,0,0,CW,CH);
+   if(shortGloves)ctx.drawImage(image('assets/dressing-lena/mains-mannequin-5495.png').im,0,0,CW,CH);
    ctx.drawImage(r.im,0,0,CW,CH);
-   if(s.handObject&&!replacement){ctx.clearRect(CW/2,0,CW/2,CH);ctx.drawImage(image('assets/dressing-lena/IMG_6651.png').im,1024,0,1024,3072,CW/2,0,CW/2,CH);}
+   if(s.handObject&&!replacement){ctx.clearRect(CW/2,0,CW/2,CH);ctx.drawImage(image('assets/dressing-lena/calque-dressing-6651.png').im,1024,0,1024,3072,CW/2,0,CW/2,CH);}
    // The ordinary foreground layer restores wrists and fingers only. Bare
    // upper arms already exist in the body and must never repaint over tops.
    if(!s.gloves||shortGloves||(s.handObject&&!replacement))ctx.clearRect(0,0,CW,forearm?350:650);
@@ -138,7 +138,7 @@ function create({source,changed}){
   const points=e.localClip||e.clip;if(points){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x/S,y/S):ctx.moveTo(x/S,y/S));ctx.closePath();ctx.clip();}ctx.drawImage(im,0,0,CW,CH);ctx.restore();
  }
  function shoulderBag(entries,s){if(s.bags!=='bag-brown'&&!shoulderBags.has(s.bags))return null;
-  const parts=entries.filter(e=>e.src?.includes('IMG_554')||shoulderBags.has(e.id));
+  const parts=entries.filter(e=>e.src?.includes('sac-marron-554')||shoulderBags.has(e.id));
   if(parts.some(e=>!(e.id?get(e.id):image(e.src)).loaded))return null;
   // Bags retain their whole silhouette, including above/outside the shoulder.
   // Foreground skin and sleeves are composed separately after this layer.
@@ -164,7 +164,7 @@ function create({source,changed}){
    return c;
   });
  }
- function sources(entries,s){const ids=garmentSlots.map(k=>s[k]).filter(Boolean);if(s.phone)ids.push(s.phone);if(s.gloves)ids.push(s.gloves);if(s.pants)ids.push(s.pants);if(s.hat)ids.push(s.hat);if(s.bags)ids.push(s.bags);if(s.shoes)ids.push(s.shoes);if(s.skirts)ids.push(s.skirts);return [...new Set([...ids.map(source),...ids.filter(id=>artistSleeves[id]).map(id=>artistSleeves[id]),...entries.filter(e=>e.src).map(e=>e.src),'assets/dressing-lena/IMG_5999.png','assets/dressing-lena/IMG_5994.png','assets/dressing-lena/IMG_5993.png','assets/dressing-lena/IMG_5722.png','assets/dressing-lena/IMG_5495.png',...(s.handObject?['assets/dressing-lena/IMG_6651.png']:[])])]}
+ function sources(entries,s){const ids=garmentSlots.map(k=>s[k]).filter(Boolean);if(s.phone)ids.push(s.phone);if(s.gloves)ids.push(s.gloves);if(s.pants)ids.push(s.pants);if(s.hat)ids.push(s.hat);if(s.bags)ids.push(s.bags);if(s.shoes)ids.push(s.shoes);if(s.skirts)ids.push(s.skirts);return [...new Set([...ids.map(source),...ids.filter(id=>artistSleeves[id]).map(id=>artistSleeves[id]),...entries.filter(e=>e.src).map(e=>e.src),'assets/dressing-lena/calque-dressing-5999.png','assets/dressing-lena/calque-dressing-5994.png','assets/dressing-lena/mannequin-5993.png','assets/dressing-lena/mannequin-sans-cheveux-5722.png','assets/dressing-lena/mains-mannequin-5495.png',...(s.handObject?['assets/dressing-lena/calque-dressing-6651.png']:[])])]}
  async function ready(entries,s){await Promise.all([...sources(entries,s).map(src=>image(src).ready),window.NanaLayerEditor?.ready(s,entries)])}
  function cassette(entries,s){
   if(s.headphones!=='head-cassette-green')return entries;
@@ -208,10 +208,10 @@ function create({source,changed}){
    if(p&&entry){const y=p.rows.findIndex(r=>r&&r.h-r.l>6);const row=p.rows[y];if(row){const scale=.4,ox=s.bagAccessories==='jewelry-coffee-lanyard'?790:805,oy=1165;entry.fit={sx:scale,sy:scale,ox:0,oy:0,dx:(row.l+row.h)-ox*scale,dy:y*2+35-oy*scale};}}
   }
   const base=result.find(e=>e.body);if(base){const c=bodyFrame(base,s,outer);if(c)base.canvas=c;}
-  const brown=shoulderBag(result,s);if(brown){for(let i=result.length-1;i>=0;i--)if(result[i].src?.includes('IMG_554')||shoulderBags.has(result[i].id))result.splice(i,1);result.push({canvas:brown,z:19,part:s.bags});}
+  const brown=shoulderBag(result,s);if(brown){for(let i=result.length-1;i>=0;i--)if(result[i].src?.includes('sac-marron-554')||shoulderBags.has(result[i].id))result.splice(i,1);result.push({canvas:brown,z:19,part:s.bags});}
   if(s.phone){const e=result.find(e=>e.id===s.phone),c=phone(s,result);if(e&&c)e.canvas=c;}
   const hand=hands(s,result);if(hand){
-   for(let i=result.length-1;i>=0;i--)if(result[i].src?.includes('IMG_5495')||(s.gloves&&result[i].id===s.gloves))result.splice(i,1);
+   for(let i=result.length-1;i>=0;i--)if(result[i].src?.includes('mains-mannequin-5495')||(s.gloves&&result[i].id===s.gloves))result.splice(i,1);
    result.push({canvas:hand,z:(s.jackets||s.wrap)?13.2:11.3,part:'hands',owner:s.gloves||undefined});
   }
   if(shoulderBags.has(s.bags)&&hand){

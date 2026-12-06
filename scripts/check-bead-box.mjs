@@ -15,7 +15,7 @@ for(const lang of ['fr','en']){
  assert.equal(api.getBeads().length,3);assert.equal(api.getBeads()[1].letter,'E');
  const html=api.panel();assert.equal((html.match(/class="bead-tray"/g)||[]).length,3);assert.equal((html.match(/data-add-bead=/g)||[]).length,16);
  for(const removed of ['id="bead-count"','id="bead-empty"','bead-box-lid','data-bead-edit','data-bead-action="save"','data-pendant="star"','data-pendant="heart"'])assert(!html.includes(removed),removed);
- assert(html.includes('bead-word-input'));assert(html.includes('IMG_5132.png'));
+ assert(html.includes('bead-word-input'));assert(html.includes('perle-5132.png'));
 }
 const fixture=setup(),{api,events,context,stage}=fixture;
 // Mouse, touch and pen all use the same Pointer Events path.
@@ -46,7 +46,7 @@ const loadedLetters=setup('en',savedLetters);
 assert.deepEqual(Array.from(loadedLetters.api.getBeads(),b=>b.variant),[0,1,2,3]);
 for(const b of loadedLetters.api.getBeads()){
  const rendered=loadedLetters.api.bead(b.type,b.letter,b.variant);
- assert(rendered.includes('assets/beads/IMG_521'));assert(rendered.includes('class="bead-letter"'));assert(!rendered.includes('<text'));
+ assert(/assets\/beads\/perle-521\d\.png/.test(rendered));assert(rendered.includes('class="bead-letter"'));assert(!rendered.includes('<text'));
  assert.equal(rendered,loadedLetters.api.bead(b.type,b.letter,b.variant));
 }
 assert(!letters.api.panel().includes('data-add-bead="letter"'));
@@ -57,7 +57,7 @@ console.log('Letter backgrounds OK: four random variants, stable render/reload, 
 
 // Both drawings remain present on an empty string; only the lower string accepts drops.
 const emptyCharm=setup().api;
-for(const name of ['IMG_5259.png','IMG_5260.png'])assert(emptyCharm.charmMarkup().includes(name));
+for(const name of ['perle-5259.png','perle-5260.png'])assert(emptyCharm.charmMarkup().includes(name));
 assert(!emptyCharm.charmMarkup().includes('<path'));
 for(let slot=0;slot<20;slot++)assert(emptyCharm.onString(emptyCharm.slotPoint(slot)));
 for(const [x,y] of [[272,12],[230,90],[195,175],[195,193],[320,320],[0,0]]){

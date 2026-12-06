@@ -54,7 +54,7 @@ async function paintPage(drawer,p,n){
  const paper=()=>{drawer.fill(0,0,W,H,'#fcf5e8');drawer.pic('assets/paper.jpg',0,0,W,H);drawer.fill(0,0,W,H,'#ffffff',.46);};
  const fit=(id,x,y,bw,bh)=>{const a=art(id);if(!a)return;const r=imagePlacement(a,bw,bh,p.scene?.crop);drawer.pic(a.src,x+r.x,y+r.y,r.w,r.h);};
  if(p.type==='text'){
-  paper();const ornament=await image('assets/ornements_organiques.png'),s=Math.min((W-24)/ornament.width,(H-24)/ornament.height);drawer.pic('assets/ornements_organiques.png',(W-ornament.width*s)/2,(H-ornament.height*s)/2,ornament.width*s,ornament.height*s);
+  paper();const ornament=await image('assets/ornements-organiques.png'),s=Math.min((W-24)/ornament.width,(H-24)/ornament.height);drawer.pic('assets/ornements-organiques.png',(W-ornament.width*s)/2,(H-ornament.height*s)/2,ornament.width*s,ornament.height*s);
   const l=textLayout(p.scene),[x,top]=l.box;
   if(l.overflow){drawer.text('Ce passage est trop long.',88,295,'Conte',18,RED);drawer.text('Utilise « Scinder au curseur ».',88,325,'Conte',16,RED);}
   else{for(const cap of l.caps){drawer.text(cap.letter,x,top+cap.top+cap.height,'ConteBold',cap.font_size,RED);if(cap.prefix?.trim())drawer.text(cap.prefix.trim(),x-3-width(cap.prefix.trim(),cap.body_size),top+cap.top+cap.body_size*.662,'Conte',cap.body_size,RED);}
@@ -65,7 +65,7 @@ async function paintPage(drawer,p,n){
  else if(p.type==='panorama'){paper();const a=art(p.imageId);if(a){const r=imagePlacement(a,2*W,H,p.scene?.crop);drawer.pic(a.src,r.x-p.half*W,r.y,r.w,r.h);}}
  else{paper();if(p.type!=='blank')fit(p.imageId,0,0,W,H);}
 }
-async function canvasPage(p,n){const c=document.createElement('canvas');c.width=720;c.height=Math.round(H*1.5);const ctx=c.getContext('2d');ctx.scale(1.5,1.5);const needed=['assets/paper.jpg'];if(p.type==='text')needed.push('assets/ornements_organiques.png');if(p.imageId&&art(p.imageId))needed.push(art(p.imageId).src);await Promise.all(needed.map(image));
+async function canvasPage(p,n){const c=document.createElement('canvas');c.width=720;c.height=Math.round(H*1.5);const ctx=c.getContext('2d');ctx.scale(1.5,1.5);const needed=['assets/paper.jpg'];if(p.type==='text')needed.push('assets/ornements-organiques.png');if(p.imageId&&art(p.imageId))needed.push(art(p.imageId).src);await Promise.all(needed.map(image));
  const d={fill(x,y,w,h,color,opacity=1){ctx.save();ctx.globalAlpha=opacity;ctx.fillStyle=color;ctx.fillRect(x,y,w,h);ctx.restore();},pic(src,x,y,w,h){const cached=loadedImages.get(src);if(cached)ctx.drawImage(cached,x,y,w,h);},text(t,x,y,font,size,color,alternateY){ctx.fillStyle=color;ctx.font=`${font==='ConteItalic'?'italic ':''}${font==='ConteBold'?'700 ':''}${size}px Conte`;ctx.fillText(t,x,alternateY??y);},center(t,x,y,font,size,color){ctx.textAlign='center';this.text(t,x,y,font,size,color);ctx.textAlign='left';}};
  await paintPage(d,p,n);return c;
 }
@@ -125,7 +125,7 @@ function rgb(hex){return PDFLib.rgb(parseInt(hex.slice(1,3),16)/255,parseInt(hex
 async function exportPdf(){const tooLong=project.scenes.findIndex(s=>s.kind==='text'&&textLayout(s).overflow);if(tooLong>=0){selected=tooLong;renderAll();openText();return;}
  document.body.classList.add('busy');$('.workspace').inert=true;$('.savebar').inert=true;$('#undo').disabled=true;$('#preview').disabled=true;const button=$('#export-pdf'),old=button.textContent;button.disabled=true;
  try{const pdf=await PDFLib.PDFDocument.create();pdf.registerFontkit(window.fontkit);pdf.setTitle(project.title);pdf.setAuthor(project.author);const fonts={};for(const [name,file] of [['Conte','Regular'],['ConteBold','Bold'],['ConteItalic','Italic']])fonts[name]=await pdf.embedFont(await fetch('assets/NimbusRoman-'+file+'.ttf').then(r=>r.arrayBuffer()),{subset:true});
- const pp=pages(),images=new Map(),allSrc=new Set(['assets/paper.jpg','assets/ornements_organiques.png',...pp.filter(p=>p.imageId&&art(p.imageId)).map(p=>art(p.imageId).src)]);
+ const pp=pages(),images=new Map(),allSrc=new Set(['assets/paper.jpg','assets/ornements-organiques.png',...pp.filter(p=>p.imageId&&art(p.imageId)).map(p=>art(p.imageId).src)]);
  for(const src of allSrc){const bytes=await fetch(src).then(r=>r.arrayBuffer());images.set(src,src.endsWith('.png')?await pdf.embedPng(bytes):await pdf.embedJpg(bytes));}
  for(let i=0;i<pp.length;i++){button.textContent=`PDF · ${i+1}/${pp.length}`;const page=pdf.addPage([W,H]);const d={fill(x,y,w,h,color,opacity=1){page.drawRectangle({x,y:H-y-h,width:w,height:h,color:rgb(color),opacity});},pic(src,x,y,w,h){page.drawImage(images.get(src),{x,y:H-y-h,width:w,height:h});},text(t,x,y,font,size,color,alternateY){if(!t)return;page.drawText(t,{x,y:H-(alternateY??y),size,font:fonts[font],color:rgb(color)});},center(t,x,y,font,size,color){this.text(t,x-fonts[font].widthOfTextAtSize(t,size)/2,y,font,size,color);}};await paintPage(d,pp[i],i+1);if(i%4===0)await new Promise(requestAnimationFrame);}
  const bytes=await pdf.save(),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));notice('Ton livre est prêt',`${pp.length} pages · ${(bytes.length/1000000).toFixed(1).replace('.',',')} Mo\nTu peux l’enregistrer dans Fichiers sur ton iPad.`,[{label:'Télécharger le PDF',href:url,download:'La_Princesse_Clown_maquette.pdf'}]);

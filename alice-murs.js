@@ -6,12 +6,12 @@
   const catalog = Object.entries({
     'soap-bubbles':'Bulles de savon','butterflies-grass':'Papillons dans l’herbe',
     kitchen:'Cuisine','cherry-blossom':'Fleurs de cerisier','butterfly-back':'Papillon de dos',
-    lighter:'Portrait bleu',clown:'Clown','IMG_1458':'Château','still-life':'Nature morte',
+    lighter:'Portrait bleu',clown:'Clown','poster-artwork-1458':'Château','still-life':'Nature morte',
     'marseille-emblem':'Marseille',bubblegum:'Bubblegum',closeup:'Gros plan',
     'snow-city':'Ville enneigée',motorbike:'Moto','synth-portrait':'Portrait au synthé'
   });
   const colors = [['Rose','#ff9acb'],['Jaune','#ffe58b'],['Bleu','#a6e4ff'],['Violet','#d4a7ff'],['Vert','#b9e6a0'],['Pêche','#ffb99d']];
-  const starFile='assets/drawn-ui/etoile_mur.png';
+  const starFile='assets/drawn-ui/etoile-mur.png';
   const fileFor = id => 'assets/previews/photos/'+id+'.webp';
   const allowed = new Set(catalog.map(([id])=>fileFor(id)));
   const fresh = () => ({version:1,items:[],images:[],templates:{}});

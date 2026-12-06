@@ -33,13 +33,13 @@ function resolve(records,slots){
  return value;
 }
 function position(entries,slots,settings){const v=clean(settings).bag;if(!slots.bags||(!v.dx&&!v.dy))return entries;
- return entries.map(e=>e.id===slots.bags||(slots.bagAccessories&&e.id===slots.bagAccessories)||/IMG_554[45]\.png/.test(e.src||'')?{...e,fit:{sx:1,...e.fit,dx:(e.fit?.dx||0)+v.dx,dy:(e.fit?.dy||0)+v.dy}}:e);
+ return entries.map(e=>e.id===slots.bags||(slots.bagAccessories&&e.id===slots.bagAccessories)||/sac-marron-554[45]\.png/.test(e.src||'')?{...e,fit:{sx:1,...e.fit,dx:(e.fit?.dx||0)+v.dx,dy:(e.fit?.dy||0)+v.dy}}:e);
 }
 function compose(entries,slots,settings,{canvas,arm,image,placement}){
  const v=clean(settings),handParts=['hands','bag-arm','handle-hand'];let result=entries.map(e=>({...e}));
- const bag=result.filter(e=>e.id===slots.bags||(slots.bagAccessories&&e.id===slots.bagAccessories)||e.part===slots.bags||/IMG_554[45]\.png/.test(e.src||''));
+ const bag=result.filter(e=>e.id===slots.bags||(slots.bagAccessories&&e.id===slots.bagAccessories)||e.part===slots.bags||/sac-marron-554[45]\.png/.test(e.src||''));
  if(slots.bags&&v.bag.mode!=='auto'){
-  const base=bag.find(e=>e.id===slots.bags||e.part===slots.bags||/IMG_5544\.png/.test(e.src||''))?.z??19;
+  const base=bag.find(e=>e.id===slots.bags||e.part===slots.bags||/sac-marron-5544\.png/.test(e.src||''))?.z??19;
   const target={behind:11.8,front:19,over:22}[v.bag.mode];
   for(const e of bag)e.z+=target-base;
   // Restore arms separately when a bag's order is explicitly controlled.
@@ -74,7 +74,7 @@ function stored(){return {format:'nana-layer-adjustments',version:1,records:[...
 function persist(next,nextNames=names){try{localStorage.setItem(KEY,JSON.stringify({format:'nana-layer-adjustments',version:1,records:[...next.values()],names:nextNames}));records=next;names=nextNames;return true;}catch(_){status(t('Enregistrement impossible dans ce navigateur. Tes essais restent visibles : tu peux les exporter.','Could not save in this browser. Your trials remain visible and can be exported.'));return false;}}
 function frame(){const c=document.createElement('canvas');c.width=1024;c.height=1536;return c;}
 function imageRecord(src){if(!images.has(src)){const im=new Image();im.src=src;const r={im,ready:im.decode()};r.ready.catch(()=>{});images.set(src,r);}return images.get(src);}
-function armRecord(s){const src=s.gloves?api.source(s.gloves):'assets/dressing-lena/IMG_5495.png';return imageRecord(src);}
+function armRecord(s){const src=s.gloves?api.source(s.gloves):'assets/dressing-lena/mains-mannequin-5495.png';return imageRecord(src);}
 function guides(){document.querySelectorAll('.nle-guide').forEach(e=>e.remove());if(!opened||!$('[data-guides]').checked||compare)return;
  const v=effective(api.slots()),avatar=document.querySelector('#avatar');
  for(const [name,left] of [['left','0%'],['right','50%']]){const s=v[name];if(!s||s.mode==='behind')continue;

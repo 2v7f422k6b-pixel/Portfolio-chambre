@@ -4,7 +4,7 @@ const KEY='nana-bag-adjustments-v1',supported=['bag-brown','bag-crochet'];
 const garmentSlots=['tops','sheer','dresses','overalls','sweater','cardigan','vest','jackets','wrap'];
 function key(s){return JSON.stringify([s.bags||'',...garmentSlots.map(k=>s[k]||'')]);}
 function clean(v){return {dx:Math.max(-400,Math.min(400,Number.isFinite(v?.dx)?v.dx:0)),dy:Math.max(-500,Math.min(500,Number.isFinite(v?.dy)?v.dy:0))};}
-function shift(entries,s,v){if(!supported.includes(s.bags))return entries;v=clean(v);return entries.map(e=>{const bag=e.id===s.bags||(s.bags==='bag-brown'&&/IMG_554[45]\.png/.test(e.src||''));if(!bag&&e.id!==s.bagAccessories)return e;return {...e,fit:{sx:1,...e.fit,dx:(e.fit?.dx||0)+v.dx,dy:(e.fit?.dy||0)+v.dy}};});}
+function shift(entries,s,v){if(!supported.includes(s.bags))return entries;v=clean(v);return entries.map(e=>{const bag=e.id===s.bags||(s.bags==='bag-brown'&&/sac-marron-554[45]\.png/.test(e.src||''));if(!bag&&e.id!==s.bagAccessories)return e;return {...e,fit:{sx:1,...e.fit,dx:(e.fit?.dx||0)+v.dx,dy:(e.fit?.dy||0)+v.dy}};});}
 function create(api){
  let saved={};try{const raw=JSON.parse(localStorage.getItem(KEY)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))saved=raw;}catch(_){}
  const drafts=new Map();let restored=null,opened=false,before=false,panel,button,drag=null;

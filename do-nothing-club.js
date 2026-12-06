@@ -96,7 +96,7 @@
     const content =
       '<section id="nana-do-nothing" class="nothing-club" data-stage="idle">' +
         '<div class="nothing-graphic">' +
-          '<img src="assets/rilakkuma%20game%20illu.png" alt="Rilakkuma endormi sous une couverture" width="1200" height="802" draggable="false" decoding="async">' +
+          '<img src="assets/rilakkuma-game-illu.png" alt="Rilakkuma endormi sous une couverture" width="1200" height="802" draggable="false" decoding="async">' +
         '</div>' +
         '<h2 id="nothing-headline">The art of doing nothing.</h2>' +
         '<p id="nothing-message">You have 60 seconds to accomplish absolutely nothing.</p>' +
@@ -139,8 +139,8 @@
         const image=new Image();image.onload=()=>resolve(image);image.onerror=reject;image.src=src;
       });
       const [frame,ornament,heartArt]=await Promise.all([
-        loadArtwork('assets/drawn-ui/cadre_certificat.png'),
-        loadArtwork('assets/drawn-ui/ornement_certificat.png'),
+        loadArtwork('assets/drawn-ui/cadre-certificat.png'),
+        loadArtwork('assets/drawn-ui/ornement-certificat.png'),
         loadArtwork('assets/heart-lena.svg')
       ]);
       // Nine-slice the original drawing: never enlarge its pen stroke.
@@ -195,7 +195,7 @@
         drawing.onload = () => resolve(true);
         drawing.onerror = () => resolve(false);
       });
-      drawing.src = 'assets/rilakkuma%20game%20illu.png';
+      drawing.src = 'assets/rilakkuma-game-illu.png';
       if (await loaded) {
         const maxW = 680, maxH = 385;
         const ratio = Math.min(maxW / drawing.naturalWidth, maxH / drawing.naturalHeight);

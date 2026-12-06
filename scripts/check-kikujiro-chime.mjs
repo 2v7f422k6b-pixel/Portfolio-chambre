@@ -22,6 +22,6 @@ test('hover rings softly without awarding anything; click/keyboard remembers Kik
 });
 test('all six artist exports stay at their registered positions with fixed strap and nested bell/clappers',()=>{
  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
- for(const n of [7139,7140,7141,7142,7143,7144]){assert(html.includes('IMG_'+n+'.png'));const png=readFileSync(new URL('../assets/IMG_'+n+'.png',import.meta.url));assert.equal(png.readUInt32BE(16),3072);assert.equal(png.readUInt32BE(20),1732);}
+ for(const n of [7139,7140,7141,7142,7143,7144]){assert(html.includes('kikujiro-carillon-'+n+'.png'));const png=readFileSync(new URL('../assets/kikujiro-carillon-'+n+'.png',import.meta.url));assert.equal(png.readUInt32BE(16),3072);assert.equal(png.readUInt32BE(20),1732);}
  assert.match(html,/class="chime-body">\s*<g class="chime-clappers">/);
 });

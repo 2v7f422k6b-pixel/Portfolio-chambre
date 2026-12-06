@@ -99,7 +99,7 @@
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
   reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();});
   const style=document.createElement('style');
-  style.textContent='#play-scene[data-berry-flying] [data-room-outline="IMG_7121.png"]{visibility:hidden!important}';
+  style.textContent='#play-scene[data-berry-flying] [data-room-outline="happy-berry-7121.png"]{visibility:hidden!important}';
   document.head.append(style);
   window.NanaRoomObjectMotion={play};
 })();

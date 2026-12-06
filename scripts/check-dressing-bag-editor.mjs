@@ -6,7 +6,7 @@ const w={};vm.runInNewContext(readFileSync(new URL('../dressing-bag-editor.js',i
 const api=w.NanaBagEditor;
 test('bag adjustment moves all cushion pieces and charm together, without moving clothing',()=>{
  const s={bags:'bag-brown',bagAccessories:'charm-bear-doll'};
- const entries=[{src:'assets/dressing-lena/IMG_5544.png',fit:{sx:1,dx:20,dy:-100}},{src:'assets/dressing-lena/IMG_5545.png',fit:{sx:1,sy:.8,kx:.1,dx:20,dy:-100},localClip:[[0,0],[2048,1090]]},{id:'charm-bear-doll',fit:{sx:.5,dx:-10,dy:15}},{id:'top-pink'}];
+ const entries=[{src:'assets/dressing-lena/sac-marron-5544.png',fit:{sx:1,dx:20,dy:-100}},{src:'assets/dressing-lena/sac-marron-5545.png',fit:{sx:1,sy:.8,kx:.1,dx:20,dy:-100},localClip:[[0,0],[2048,1090]]},{id:'charm-bear-doll',fit:{sx:.5,dx:-10,dy:15}},{id:'top-pink'}];
  const shifted=api.shift(entries,s,{dx:12,dy:-8});
  assert.equal(shifted[0].fit.dx,32);assert.equal(shifted[0].fit.dy,-108);
  assert.equal(shifted[1].fit.dx,32);assert.equal(shifted[1].fit.sy,.8);assert.equal(shifted[1].fit.kx,.1);

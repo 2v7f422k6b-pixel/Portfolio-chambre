@@ -81,7 +81,7 @@
     <!-- The previous sign is part of the room background. -->
     <rect class="office-wall-patch" x="2754" y="514" width="170" height="74" fill="#fffae9" pointer-events="none"/>
     <g class="office-art" pointer-events="none">
-      <image href="assets/room-redraw/IMG_8462.png" width="3072" height="1732"/>
+      <image href="assets/room-redraw/calque-chambre-8462.png" width="3072" height="1732"/>
       <g transform="translate(2764 561) rotate(-2.2)" fill="#ff173b" font-family="Nana Trace UI, sans-serif" font-weight="400" font-size="33">
         <text x="-106" y="-1" textLength="124" lengthAdjust="spacingAndGlyphs">ASSISTANT</text>
         <text class="office-words" x="24" y="-1" textLength="82" lengthAdjust="spacingAndGlyphs">TO THE</text>
@@ -92,7 +92,7 @@
   </g>
   <g data-open="cv" class="v2-device v2-cv-paper" role="button" tabindex="0" aria-label="Ouvrir le CV de Léna" data-label-en="Open Léna’s CV">
     <g class="cv-wall-art" mask="url(#v2-cv-behind-lamp)" pointer-events="none">
-      <image href="assets/room-redraw/IMG_8461.png" width="3072" height="1732"/>
+      <image href="assets/room-redraw/calque-chambre-8461.png" width="3072" height="1732"/>
       <text x="2970" y="609" transform="rotate(-3 2970 609)" text-anchor="middle" fill="#ff173b" font-family="Nana Trace UI, sans-serif" font-size="40" textLength="130" lengthAdjust="spacingAndGlyphs">CV LÉNA</text>
     </g>
     <path class="v2-hit" d="M2889 551 L3050 540 L3050 646 L3042 642 L3025 640 L3010 650 L2995 675 L2965 681 L2950 691 L2931 711 L2929 719 L2934 727 L2944 739 L2960 752 L2993 765 L3014 766 L3025 751 L3031 737 L3034 705 L3039 707 L3050 726 L3050 772 L2889 777 Z"/>

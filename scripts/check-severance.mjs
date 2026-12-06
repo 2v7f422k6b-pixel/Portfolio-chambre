@@ -14,6 +14,6 @@ test('Helly top tucks under the skirt and Lumon lanyard stays above every outfit
  assert.equal(entries.filter(e=>e.id==='shoes-helly').length,1);
  assert.equal(data.sprites['shoes-helly'],data.fitted['shoes-helly']);
  const pair=readFileSync(new URL('../'+data.sprites['shoes-helly'],import.meta.url));assert.equal(pair.readUInt32BE(16),2048);assert.equal(pair.readUInt32BE(20),3072);
- assert.equal(data.sprites['jewelry-helly-badge'],'assets/dressing-lena/IMG_7108.png');
- assert.equal(data.fitted['jewelry-helly-badge'],'assets/dressing-lena/IMG_7107.png');
+ assert.equal(data.sprites['jewelry-helly-badge'],'assets/dressing-lena/jewelry-helly-badge-7108.png');
+ assert.equal(data.fitted['jewelry-helly-badge'],'assets/dressing-lena/jewelry-helly-badge-7107.png');
 });

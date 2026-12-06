@@ -289,7 +289,7 @@
     const drawnFrame = kind === 'frame' || kind === 'double-frame';
     const svg = drawnFrame ? document.createElement('span') : document.createElementNS(NS, 'svg');
     if(drawnFrame){
-      const file=kind==='double-frame'?'cadre_certificat':element.matches('button,a,.soft-btn,.pill-link')?'cadre_bouton':'cadre_fenetre';
+      const file=kind==='double-frame'?'cadre-certificat':element.matches('button,a,.soft-btn,.pill-link')?'cadre-bouton':'cadre-fenetre';
       svg.classList.add('lena-drawn-frame');
       paintFrame(svg,file);
     }
@@ -356,7 +356,7 @@
     item.previousWidth=width;item.previousHeight=height;
     if(item.drawnFrame)return;
     if(!item.svg && item.kind==='frame'){
-      paintFrame(item.element,'cadre_bouton');
+      paintFrame(item.element,'cadre-bouton');
       return;
     }
     if(!item.svg){
