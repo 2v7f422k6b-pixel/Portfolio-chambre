@@ -43,6 +43,78 @@
     </filter>`;
   art.append(defs, figure);
   room.append(art, button);
+
+  // The return-visit sleeping scene uses Léna's original bed cutouts and the
+  // 18 visible exports of 25 December (IMG_8667 is entirely transparent).
+  // Keep the backdrop under the room's lighting and live interaction layers.
+  const sleepArt = document.createElementNS(ns, 'svg');
+  sleepArt.id = 'nana-sommeil';
+  sleepArt.setAttribute('data-room-v2-layer', '');
+  sleepArt.setAttribute('data-nana-load-ignore', '');
+  sleepArt.setAttribute('viewBox', '0 0 3072 1732');
+  sleepArt.setAttribute('preserveAspectRatio', 'none');
+  sleepArt.setAttribute('aria-hidden', 'true');
+  sleepArt.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;display:none';
+  const sleepPieces = [
+    ['decor',70,679,1650,997],
+    ['niki-corps',891,978,296,154],
+    ['niki-tete',1024,971,165,127]
+  ];
+  let sleepReady, poseRequest = 0;
+  let visitPose = null;
+  const poseKey = 'nana-finale-last-pose-v1';
+  const sleepPreview = !preview && new URLSearchParams(location.search).get('nanaPose') === 'sleep';
+  function preloadSleep() {
+    if (!sleepReady) {
+      sleepReady = Promise.all(sleepPieces.map(async ([name,x,y,width,height]) => {
+        const src = 'assets/room-redraw/nana-sommeil-' + name + '.webp';
+        const bitmap = new Image();
+        bitmap.src = src;
+        await bitmap.decode();
+        const piece = document.createElementNS(ns, 'image');
+        for (const [key,value] of Object.entries({href:src,x,y,width,height})) piece.setAttribute(key,value);
+        if (name === 'niki-corps') piece.classList.add('nana-sleep-cat-breath');
+        return piece;
+      })).then(pieces => { sleepArt.replaceChildren(...pieces); return true; })
+        .catch(() => { sleepReady = null; return false; });
+    }
+    return sleepReady;
+  }
+  room.append(sleepArt);
+  function hideSleep() {
+    poseRequest++;
+    sleepArt.style.display = 'none';
+    room.classList.remove('nana-sleeping');
+  }
+  function rememberPose(value) {
+    if (preview || sleepPreview) return;
+    try { localStorage.setItem(poseKey, value); } catch {}
+  }
+  function restingPose() {
+    if (visitPose === null) {
+      try { visitPose = localStorage.getItem(poseKey) === 'sleep' ? 'seated' : 'sleep'; }
+      catch { visitPose = 'sleep'; }
+    }
+    return visitPose;
+  }
+  async function showSleeping() {
+    if (room.classList.contains('nana-sleeping')) return;
+    const request = ++poseRequest;
+    const loaded = await preloadSleep();
+    if (request !== poseRequest || pending || dialog.open) return;
+    if (!loaded) { visitPose = 'seated'; pose(8315); return; }
+    art.style.display = 'none';
+    button.hidden = true;
+    sleepArt.style.display = '';
+    room.classList.add('nana-finale-present', 'nana-sleeping');
+    rememberPose('sleep');
+  }
+  function showRestingPose() {
+    if (preview) { pose(8315); return; }
+    if (sleepPreview || restingPose() === 'sleep') { showSleeping(); return; }
+    pose(8315);
+    rememberPose('seated');
+  }
   const badgeStyle = document.createElement('style');
   badgeStyle.textContent = `
     @font-face {
@@ -64,6 +136,25 @@
       background: url("assets/mokona/8215.webp") center / 100% 100% no-repeat;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; font-size: clamp(13px, 2.1vmin, 21px); line-height: 1.15; padding: 0;
+    }
+    #nana-sommeil .nana-sleep-cat-breath {
+      transform-origin: 1058px 1130px;
+      animation: nana-sleep-breath 4.2s ease-in-out infinite;
+    }
+    @keyframes nana-sleep-breath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012, 1.035); }
+    }
+    html[data-theme="night"] .room-redraw-preview #nana-sommeil { filter: url(#room-v2-night-ink); }
+    .nana-sleeping #room-alice-bottle-art { z-index: 4; }
+    .nana-sleeping #room-ipad-accessories > :is(polygon, image[href*="8432"]),
+    .nana-sleeping #room-ipad-pencil { display: none; }
+    .nana-sleeping #nana-ipad-clock-layer { transform: translate(-5.989583%, 2.251732%); }
+    .nana-sleeping #room-v2-ambient [data-room-zone-id="rilakkuma"] { transform: translate(-135px, -34px); }
+    .nana-sleeping .mokona-bed { left: 18.88%; top: 74.48%; }
+    .nana-sleeping .mokona-bed-bubble { left: 30%; top: 66%; }
+    @media(prefers-reduced-motion: reduce) {
+      #nana-sommeil .nana-sleep-cat-breath { animation: none; }
     }
     #nana-finale .nana-niki-breath {
       transform-origin: 915px 1250px;
@@ -132,6 +223,7 @@
     }
   }
   function pose(body, talking = false, blink = false) {
+    hideSleep();
     const ids = [body, 8328, 8318, 8319];
     if (body === 8317) ids.push(8320);
     const visible = new Set([
@@ -235,7 +327,13 @@
   dialog.addEventListener('keydown', event => {
     if (event.key === 'Escape') dialog.close();
   });
-  dialog.addEventListener('close', () => {clearInterval(timer); pending = null; figure.style.opacity = ''; card.style.opacity = ''; dialog.style.pointerEvents = ''; pin?.remove(); pin = null; pose(8315);});
+  dialog.addEventListener('close', () => {
+    clearInterval(timer); pending = null; figure.style.opacity = ''; card.style.opacity = '';
+    dialog.style.pointerEvents = ''; pin?.remove(); pin = null;
+    // The first encounter and the spare-key dialogue always end in the seated pose.
+    visitPose = 'seated';
+    showRestingPose();
+  });
   button.onclick = () => speak(8316, 'Coucou ! Viens t’asseoir. Niki vient juste de se rendormir.', 'Hi! Come sit down. Niki just fell asleep again.', 'Fermer', 'Close', finish);
   function gpuConfetti(canvas, pieces) {
     const gl = canvas.getContext('webgl', {alpha:true, antialias:false});
@@ -391,6 +489,7 @@
     requestAnimationFrame(draw);
   }
   function arrive(badge) {
+    if (sleepPreview) return false;
     if (pending) return true;
     if (dialog.open) return false;
     pending = badge;
@@ -422,17 +521,18 @@
     });
     return true;
   }
-  window.NanaFinale = {arrive, restore: () => pose(8315)};
+  window.NanaFinale = {arrive, restore: showRestingPose};
   if (!preview) {
     const restoreNana = () => {
-      if (!pending && !dialog.open && nanaUnlocked()) pose(8315);
+      if (!pending && !dialog.open && (sleepPreview || nanaUnlocked())) showRestingPose();
     };
     const restoreSavedCompletion = () => {
       const progress = window.NanaProgress;
-      if (!pending && !dialog.open && !nanaUnlocked() && progress && !progress.suppressed() &&
+      if (!sleepPreview && !pending && !dialog.open && !nanaUnlocked() && progress && !progress.suppressed() &&
           (progress.fullRoom() || progress.earnedBadgeIds().includes('spare-key') || progress.snapshot().room.celebrated)) {
         rememberAppearance();
-        pose(8315);
+        visitPose = 'seated';
+        showRestingPose();
       }
       restoreNana();
     };

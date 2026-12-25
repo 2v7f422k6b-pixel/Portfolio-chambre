@@ -170,7 +170,7 @@
   function isCreator() { try { return sessionStorage.getItem('nana-admin-session-v1') === '1'; } catch (_) { return false; } }
   function suppressed() {
     const flags = new URLSearchParams(location.search);
-    return isCreator() || ['previewReward','posterEdit','lampEdit','starsEdit','cookieEdit','ipadClockEdit','zones'].some(x=>flags.has(x));
+    return isCreator() || flags.get('nanaPose') === 'sleep' || ['previewReward','posterEdit','lampEdit','starsEdit','cookieEdit','ipadClockEdit','zones'].some(x=>flags.has(x));
   }
   function legacy() {
     const room=read(ROOM_KEY);

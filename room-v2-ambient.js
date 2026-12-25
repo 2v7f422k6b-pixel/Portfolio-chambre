@@ -143,6 +143,30 @@
     `;
     document.head.appendChild(rules);
   }
+  // Sleep-scene Berry cutouts use the same coordinates and the existing flight animation.
+  const sleepBerry = svg.querySelector('[data-object="happy-berry"] .berry-flight');
+  if (sleepBerry) {
+    for (const [name,parent,x,y,width,height] of [
+      ['gauche',sleepBerry.querySelector('.berry-left'),280,1074,114,68],
+      ['droite',sleepBerry.querySelector('.berry-right'),456,1059,75,59],
+      ['corps',sleepBerry,363,1018,117,145]
+    ]) {
+      const piece = document.createElementNS(svg.namespaceURI, 'image');
+      for (const [key,value] of Object.entries({href:folder+'nana-sommeil-berry-'+name+'.webp',x,y,width,height})) piece.setAttribute(key,value);
+      piece.classList.add('nana-sleep-berry');
+      piece.setAttribute('pointer-events','none');
+      parent.insertBefore(piece,parent.querySelector(':scope > .v2-hit'));
+    }
+    const rules = document.createElement('style');
+    rules.textContent = `
+      #room-v2-ambient .nana-sleep-berry { display:none; }
+      .nana-sleeping #room-v2-ambient .nana-sleep-berry { display:inline; }
+      .nana-sleeping #room-v2-ambient :is(.berry-flight,.berry-left,.berry-right) > :is(svg,image):not(.nana-sleep-berry),
+      .nana-sleeping #room-v2-ambient image[href*="happy-berry-lit-"] { display:none; }
+      html[data-theme="night"] .nana-sleeping #room-v2-ambient.v2-baked-lighting .nana-sleep-berry { filter:url(#room-v2-night-ink); }
+    `;
+    document.head.appendChild(rules);
+  }
   // The transparent exports already share the room's coordinate system.
   const pinkGum = document.createElementNS(svg.namespaceURI, 'g');
   pinkGum.dataset.object = 'pink-gum';
