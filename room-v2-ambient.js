@@ -10,7 +10,7 @@
     image.src = folder + file;
     return image.decode().then(() => image);
   }
-  const response = await fetch(folder + 'objets.svg?v=office-cv-1');
+  const response = await fetch(folder + 'objets.svg?v=sommeil-2');
   if (!response.ok) throw new Error('Room drawing unavailable');
   const svg = new DOMParser().parseFromString(await response.text(), 'image/svg+xml').documentElement;
   if (svg.localName !== 'svg') throw new Error('Invalid room drawing');
@@ -142,6 +142,19 @@
       html[data-theme="night"] #room-v2-ambient.v2-local-lighting > .v2-local-light { filter:url(#v2-local-lamp-light); }
     `;
     document.head.appendChild(rules);
+  }
+  // Update the wall-only mask alongside the new silhouette of the bed.
+  // Posters and wallpaper stars must run behind the moved cushions, not on them.
+  const wallSilhouette = svg.querySelector('#v2-wall-silhouette');
+  if (wallSilhouette?.hasAttribute('data-nana-sleep-d')) {
+    const normalWall = wallSilhouette.getAttribute('d');
+    const sleepWall = wallSilhouette.getAttribute('data-nana-sleep-d');
+    function syncWallSilhouette() {
+      const next = scene.classList.contains('nana-sleeping') ? sleepWall : normalWall;
+      if (wallSilhouette.getAttribute('d') !== next) wallSilhouette.setAttribute('d', next);
+    }
+    syncWallSilhouette();
+    new MutationObserver(syncWallSilhouette).observe(scene,{attributes:true,attributeFilter:['class']});
   }
   // Sleep-scene Berry cutouts use the same coordinates and the existing flight animation.
   const sleepBerry = svg.querySelector('[data-object="happy-berry"] .berry-flight');
